@@ -1,1547 +1,246 @@
-<!DOCTYPE html>
-<html class="fontawesome-i2svg-active fontawesome-i2svg-complete"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  
-  <meta name="description" content="CineMem: Attention-Aligned Fine-grained Memory Retrieval for Multi-Shot Long Video Generation">
-  <meta name="viewport" content="width=device-width, initial-scale=2">
-  <meta name="viewport" content="width=device-width">
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CineMem: Attention-Aligned Fine-grained Memory Retrieval for Multi-Shot Long Video Generation</title>
-
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script type="text/javascript" async="" src="./settings/js"></script><script async="" src="./settings/js(1)"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-
-    gtag('js', new Date());
-
-    gtag('config', 'G-PYVRSFMDRL');
-  </script>
-
-  <style type="text/css">svg:not(:root).svg-inline--fa{overflow:visible}.svg-inline--fa{display:inline-block;font-size:inherit;height:1em;overflow:visible;vertical-align:-.125em}.svg-inline--fa.fa-lg{vertical-align:-.225em}.svg-inline--fa.fa-w-1{width:.0625em}.svg-inline--fa.fa-w-2{width:.125em}.svg-inline--fa.fa-w-3{width:.1875em}.svg-inline--fa.fa-w-4{width:.25em}.svg-inline--fa.fa-w-5{width:.3125em}.svg-inline--fa.fa-w-6{width:.375em}.svg-inline--fa.fa-w-7{width:.4375em}.svg-inline--fa.fa-w-8{width:.5em}.svg-inline--fa.fa-w-9{width:.5625em}.svg-inline--fa.fa-w-10{width:.625em}.svg-inline--fa.fa-w-11{width:.6875em}.svg-inline--fa.fa-w-12{width:.75em}.svg-inline--fa.fa-w-13{width:.8125em}.svg-inline--fa.fa-w-14{width:.875em}.svg-inline--fa.fa-w-15{width:.9375em}.svg-inline--fa.fa-w-16{width:1em}.svg-inline--fa.fa-w-17{width:1.0625em}.svg-inline--fa.fa-w-18{width:1.125em}.svg-inline--fa.fa-w-19{width:1.1875em}.svg-inline--fa.fa-w-20{width:1.25em}.svg-inline--fa.fa-pull-left{margin-right:.3em;width:auto}.svg-inline--fa.fa-pull-right{margin-left:.3em;width:auto}.svg-inline--fa.fa-border{height:1.5em}.svg-inline--fa.fa-li{width:2em}.svg-inline--fa.fa-fw{width:1.25em}.fa-layers svg.svg-inline--fa{bottom:0;left:0;margin:auto;position:absolute;right:0;top:0}.fa-layers{display:inline-block;height:1em;position:relative;text-align:center;vertical-align:-.125em;width:1em}.fa-layers svg.svg-inline--fa{-webkit-transform-origin:center center;transform-origin:center center}.fa-layers-counter,.fa-layers-text{display:inline-block;position:absolute;text-align:center}.fa-layers-text{left:50%;top:50%;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);-webkit-transform-origin:center center;transform-origin:center center}.fa-layers-counter{background-color:#ff253a;border-radius:1em;-webkit-box-sizing:border-box;box-sizing:border-box;color:#fff;height:1.5em;line-height:1;max-width:5em;min-width:1.5em;overflow:hidden;padding:.25em;right:0;text-overflow:ellipsis;top:0;-webkit-transform:scale(.25);transform:scale(.25);-webkit-transform-origin:top right;transform-origin:top right}.fa-layers-bottom-right{bottom:0;right:0;top:auto;-webkit-transform:scale(.25);transform:scale(.25);-webkit-transform-origin:bottom right;transform-origin:bottom right}.fa-layers-bottom-left{bottom:0;left:0;right:auto;top:auto;-webkit-transform:scale(.25);transform:scale(.25);-webkit-transform-origin:bottom left;transform-origin:bottom left}.fa-layers-top-right{right:0;top:0;-webkit-transform:scale(.25);transform:scale(.25);-webkit-transform-origin:top right;transform-origin:top right}.fa-layers-top-left{left:0;right:auto;top:0;-webkit-transform:scale(.25);transform:scale(.25);-webkit-transform-origin:top left;transform-origin:top left}.fa-lg{font-size:1.3333333333em;line-height:.75em;vertical-align:-.0667em}.fa-xs{font-size:.75em}.fa-sm{font-size:.875em}.fa-1x{font-size:1em}.fa-2x{font-size:2em}.fa-3x{font-size:3em}.fa-4x{font-size:4em}.fa-5x{font-size:5em}.fa-6x{font-size:6em}.fa-7x{font-size:7em}.fa-8x{font-size:8em}.fa-9x{font-size:9em}.fa-10x{font-size:10em}.fa-fw{text-align:center;width:1.25em}.fa-ul{list-style-type:none;margin-left:2.5em;padding-left:0}.fa-ul>li{position:relative}.fa-li{left:-2em;position:absolute;text-align:center;width:2em;line-height:inherit}.fa-border{border:solid .08em #eee;border-radius:.1em;padding:.2em .25em .15em}.fa-pull-left{float:left}.fa-pull-right{float:right}.fa.fa-pull-left,.fab.fa-pull-left,.fal.fa-pull-left,.far.fa-pull-left,.fas.fa-pull-left{margin-right:.3em}.fa.fa-pull-right,.fab.fa-pull-right,.fal.fa-pull-right,.far.fa-pull-right,.fas.fa-pull-right{margin-left:.3em}.fa-spin{-webkit-animation:fa-spin 2s infinite linear;animation:fa-spin 2s infinite linear}.fa-pulse{-webkit-animation:fa-spin 1s infinite steps(8);animation:fa-spin 1s infinite steps(8)}@-webkit-keyframes fa-spin{0%{-webkit-transform:rotate(0);transform:rotate(0)}100%{-webkit-transform:rotate(360deg);transform:rotate(360deg)}}@keyframes fa-spin{0%{-webkit-transform:rotate(0);transform:rotate(0)}100%{-webkit-transform:rotate(360deg);transform:rotate(360deg)}}.fa-rotate-90{-webkit-transform:rotate(90deg);transform:rotate(90deg)}.fa-rotate-180{-webkit-transform:rotate(180deg);transform:rotate(180deg)}.fa-rotate-270{-webkit-transform:rotate(270deg);transform:rotate(270deg)}.fa-flip-horizontal{-webkit-transform:scale(-1,1);transform:scale(-1,1)}.fa-flip-vertical{-webkit-transform:scale(1,-1);transform:scale(1,-1)}.fa-flip-both,.fa-flip-horizontal.fa-flip-vertical{-webkit-transform:scale(-1,-1);transform:scale(-1,-1)}:root .fa-flip-both,:root .fa-flip-horizontal,:root .fa-flip-vertical,:root .fa-rotate-180,:root .fa-rotate-270,:root .fa-rotate-90{-webkit-filter:none;filter:none}.fa-stack{display:inline-block;height:2em;position:relative;width:2.5em}.fa-stack-1x,.fa-stack-2x{bottom:0;left:0;margin:auto;position:absolute;right:0;top:0}.svg-inline--fa.fa-stack-1x{height:1em;width:1.25em}.svg-inline--fa.fa-stack-2x{height:2em;width:2.5em}.fa-inverse{color:#fff}.sr-only{border:0;clip:rect(0,0,0,0);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px}.sr-only-focusable:active,.sr-only-focusable:focus{clip:auto;height:auto;margin:0;overflow:visible;position:static;width:auto}.svg-inline--fa .fa-primary{fill:var(--fa-primary-color,currentColor);opacity:1;opacity:var(--fa-primary-opacity,1)}.svg-inline--fa .fa-secondary{fill:var(--fa-secondary-color,currentColor);opacity:.4;opacity:var(--fa-secondary-opacity,.4)}.svg-inline--fa.fa-swap-opacity .fa-primary{opacity:.4;opacity:var(--fa-secondary-opacity,.4)}.svg-inline--fa.fa-swap-opacity .fa-secondary{opacity:1;opacity:var(--fa-primary-opacity,1)}.svg-inline--fa mask .fa-primary,.svg-inline--fa mask .fa-secondary{fill:#000}.fad.fa-inverse{color:#fff}</style><link href="./settings/css" rel="stylesheet">
-
-  <link rel="stylesheet" href="./settings/bulma.min.css">
-  <link rel="stylesheet" href="./settings/bulma-carousel.min.css">
-  <link rel="stylesheet" href="./settings/bulma-slider.min.css">
-  <link rel="stylesheet" href="./settings/fontawesome.all.min.css">
-  <link rel="stylesheet" href="./settings/academicons.min.css">
-  <link rel="stylesheet" href="./settings/index.css">
-  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@600&display=block" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=block" rel="stylesheet">
-
-
-  <script src="./settings/jquery.min.js.下载"></script>
-  <script defer="" src="./settings/fontawesome.all.min.js.下载"></script>
-  <script src="./settings/bulma-carousel.min.js.下载"></script>
-  <script src="./settings/bulma-slider.min.js.下载"></script>
-  <script src="./settings/index.js.下载"></script>
-<style>
-  body {
-    max-width: 2400px;
-    margin: 0 auto;
-  }
-</style>
-
-<style>
-  .rainbow-word {
-    background: linear-gradient(90deg, #A8E6A3, #6FD6A8, #3CB58C);
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-    display: inline-block;
-    animation: rainbow-slide 5s linear infinite;
-  }
-
-  @keyframes rainbow-slide {
-    0% { background-position: 0% 50%; }
-    100% { background-position: 100% 50%; }
-  }
-</style>
-
-<style type="text/css">
-@font-face {
-  font-family: "xm-iconfont";
-  src: url('//at.alicdn.com/t/font_792691_ptvyboo0bno.eot?t=1574048839056');
-  /* IE9 */
-  src: url('//at.alicdn.com/t/font_792691_ptvyboo0bno.eot?t=1574048839056#iefix') format('embedded-opentype'), /* IE6-IE8 */ url('data:application/x-font-woff2;charset=utf-8;base64,d09GMgABAAAAAAksAAsAAAAAEYAAAAjeAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHEIGVgCEUgqTXI8lATYCJAM0CxwABCAFhG0HgTwbZQ4jEbaCkVIj+4sD3sS6BFAp9ka91ulVG4leTC/+h+3V+zyRYCTyREKkcZ+D5/u137lPdveLGJBMunoiNPOQPBMq0/FQtEKIkMRDZng69d+hOiQumAr7bJdBOEzMTU77s78mhbI58aCg7ebCs4LBTgCk+cD/4ZqWUHebipp7al3tyKOjwCV/hVyw9PdzaktxI7IMQs26/1N8gV4DI0bVut3UhCaflGGgwM3oTXg1IfRMbCsmrEnriJVeYM2eXHII4KdMMzL4OoACHgZBCTasITcReDUBE8kWPLMTCGoQaDV+eKpUPQI49r8vP6BTPIDCaiBSml3oOQX0voNPebv/u2P0AUfP1w0s5EADzYBZsNdByylo2eVq/NtRdgFpovQR5x2CIwmIZeik6/u0T/m/A7RJP00sCmmyksj/kwc+LC5BFBqDEMDDjwPiANDB9MpJTXwHmsO3YyBwWDA4OFwwJLRcRgAOBUYMDg0mHRwGTAYozsV0AgWYruDwwExDHfzwKWf4OurQ9jzQDtoF+wpistfBfluQ5bQiiJa4ZQoKhShLiMayBbyg05AIkYBoIBJEEApQy/FwYv4HchADIUBXl61dW6mpwIgyp7p8PrHddieSjhY9oqTxyPB/FGNYDklpfYh8VtaoqSgb0bKoGB17CuVUp9Ll2nS2UpNGMSw9hyirA7C6+QLyByIQS0sSSmxvArC5odZmYZMxZSiBR5OkQl0uiufxMH5eL8t3u0d4XKyuq6EMdcpNe2+oXA8p9yPa+4T1PM7+A54tc7tpl2vcAHAftnhZj2chy1CyaCRFsyMqQ5nkNnskEt2yxxZinPsOZjFm4+XWvKqLkfCGS1k4MNP82isxSMf7ZsGYvQVCNAeSSVtzWCxRdXGxyZlA2CvCEevuO7y9M2z2NWH8icydzq/qAJSp1lGvDWFp6Nw3xChJowPD+76nU+upQk6Kw9jI0Rgym9Ct8VlxMI3CSIaDCZja5tDYt0/EYra4tn0Kp3v8Rdezk8svcy1mKhoSvNcZz3LKlUe777Gmval0s7bzAc0k13LGk896V9DuvNn34N0ebKgItkQgOomuJtgQPChNI4cwa7CEWCvfk5QjJFlem6i3SfVShWi5LTFRG+JwdCNpSqbpRFwrtb1TbcRkJi/AbJJQOmfCdnswLNGVM7qqSRO1zO0Q0j5Vr3cYQ07HB0MX6KoIZhx+D9Djs2C5bXtVwvbgJHtSCIL7hjFJme4sZDdS5IlJdKUO1Qt8opn0trBafz3AX933kmCRgyMEWGZjMAkRKhwmIHJGR4ruwFCdWKYzrap2R/mvd2UKajzRAZu88pGAD90Y+02kTFCKrBSXwGGJ3wRcPCdIppTxSmHOfESRwIli0S5J/8AYDCxTGh4XZua4xvfvGx320rDK2qA8g5FlS7pWNLx71+BwgA/KZ5I0aeKmNeCNoNPl8qNHu8uHHzqaKc86fHi4vPuRI4ny+I/vjxw+clh4HXVCFvVnVFx07EHZwVhSRliTTMWSEi0h6YuS6DxCRmiin0B3L4ry6cvR0ijYexFdBL3wGQM0YOrUAZCBkLOBBtQ+xdk7omfgUv+u++admyUeXduyxLM+r/+49rPfhgEZor6GymToNYksNsZyC7ntwAH0928UpgMpxpF0ydNlsMMBw7QsxTCmu0Hf3F+/+vb99Yumhb+e9R0LBNm+4O+hu7lQ5bGjI9j5G88qQ5SLFyuEC7cwd25xoYo2j4eA4bhpM7TZhPtmc+uhVEVSMYXLWh0bfjI8dvUpvDUocPZmU4kwwOfc83wB5wPehrpD3waApbwW+fgRrZXcxw+mB/3woZT+8JFMYwRMIy2k/18qhqcKpjYeYSnIACaUoRDu0e3kQFh98R5fiI8oJqwwGZSJDSbehLzZs7zIeWTQ4UGOIs2c4j2/Q/tn7n7j9juO33On6WhURCT/wO6Y3QdmWFY0Ef6JUeGRggO7ZbtaZlh5RYKWXbLPBLc3l/5h4A0mu3ZXTZ+u6t6VHMAzZhxak50T+24NnRuaOmehRkXlqVR5lIpuwezUUDUdCuJysv8Z/0/8uNE1s7jIJIubFWnI/x7g4nAZx79yYpFoAOU3a9iwT1O/GxUxPY0ljVPv9EukI3qNrl/So2YfzasqHCroNjS0+w0tlPlsYfC6v/01ixquizJH1Kd/VK+OS3iS3rTJWmqsMPdU3B3oFyC9RSumWE/0gG36IjTysfH51IJ/5oOgNYu6p4yb5Fdufhr/Kjtu0oSyYP/WJQrz35aNFnMhtFcwb55NlNnH8Wdu1b+XZA9zqlZrhdPo/V3uBhiUlQ66h0LhbAmFYIncdFOpVMh6Fl7peqy5Z2ZdQBITO2x1Asj1dRFjIBMC3hbuUh8Ooc4W03EjAdo8UL/t0oUfyU8630bmMcw/vqDNAsC9BQD4OqCgH+ljy0UhJB8AAJA+8EmArxk5gnRLik90AElf8rBm+IMvBTWnucb3+0o0ARk+r0ZBv8sU01nnSmP45/H8Dp8C8X+iE9e+ZvXymK/sQJ5/DuqhYKebPnKmPqLYuDcIMWS2/Rjxp2s8Do821LVn6A/xMK1RKvBLK5gyDsZ5uQ6bYusmx2yqLFe4lECHDPcFhojmckuAbnCI6Cn308RI6AAJdtCICQLQyBHKhSgX5YowN6BBPIEB8VxuSfNncpAuutzPnCSiDHDEo+DsKQBPoJi4MpRktepIs2zjO5h84IEMM3ffECKSZU1ZHxfewEI4h494MuuUNNOBjuw18QKHAzEXaAcylS3m3baq9MpnKenYmfEUgCdbXTHEtTVKsvruNGv9/DuYfOAhcuKu9TeEiA9nNJTUDOUbbVkn3sv2eDJrEnVrpvcHOjJeqRsOcpYYLuxoBzKVtCOm3ZaKbtJcurw+e/zN6c7Pd6r4gqUo0WLEiiOueOITvwQkKCEJM9nO3F60y5HkqLhdqUyXZtK3lqwReQ+G40O92UhOt0x/KmKM+u7LTPMzoEBOCYtiUPfSjODiuFXjSDm2idzAoc4Tj9bs2eJYDOU7HQA=') format('woff2'), url('//at.alicdn.com/t/font_792691_ptvyboo0bno.woff?t=1574048839056') format('woff'), url('//at.alicdn.com/t/font_792691_ptvyboo0bno.ttf?t=1574048839056') format('truetype'), /* chrome, firefox, opera, Safari, Android, iOS 4.2+ */ url('//at.alicdn.com/t/font_792691_ptvyboo0bno.svg?t=1574048839056#iconfont') format('svg');
-  /* iOS 4.1- */
-}
-.xm-iconfont {
-  font-family: "xm-iconfont" !important;
-  font-size: 16px;
-  font-style: normal;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-.xm-icon-quanxuan:before {
-  content: "\e62c";
-}
-.xm-icon-caidan:before {
-  content: "\e610";
-}
-.xm-icon-fanxuan:before {
-  content: "\e837";
-}
-.xm-icon-pifu:before {
-  content: "\e668";
-}
-.xm-icon-qingkong:before {
-  content: "\e63e";
-}
-.xm-icon-sousuo:before {
-  content: "\e600";
-}
-.xm-icon-danx:before {
-  content: "\e62b";
-}
-.xm-icon-duox:before {
-  content: "\e613";
-}
-.xm-icon-close:before {
-  content: "\e601";
-}
-.xm-icon-expand:before {
-  content: "\e641";
-}
-.xm-icon-banxuan:before {
-  content: "\e60d";
-}
-</style><style type="text/css">@-webkit-keyframes xm-upbit {
-  from {
-    -webkit-transform: translate3d(0, 30px, 0);
-    opacity: 0.3;
-  }
-  to {
-    -webkit-transform: translate3d(0, 0, 0);
-    opacity: 1;
-  }
-}
-@keyframes xm-upbit {
-  from {
-    transform: translate3d(0, 30px, 0);
-    opacity: 0.3;
-  }
-  to {
-    transform: translate3d(0, 0, 0);
-    opacity: 1;
-  }
-}
-@-webkit-keyframes loader {
-  0% {
-    -webkit-transform: rotate(0deg);
-    transform: rotate(0deg);
-  }
-  100% {
-    -webkit-transform: rotate(360deg);
-    transform: rotate(360deg);
-  }
-}
-@keyframes loader {
-  0% {
-    -webkit-transform: rotate(0deg);
-    transform: rotate(0deg);
-  }
-  100% {
-    -webkit-transform: rotate(360deg);
-    transform: rotate(360deg);
-  }
-}
-xm-select {
-  background-color: #FFF;
-  position: relative;
-  border: 1px solid #E6E6E6;
-  border-radius: 2px;
-  display: block;
-  width: 100%;
-  cursor: pointer;
-  outline: none;
-}
-xm-select * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-size: 14px;
-  font-weight: 400;
-  text-overflow: ellipsis;
-  user-select: none;
-  -ms-user-select: none;
-  -moz-user-select: none;
-  -webkit-user-select: none;
-}
-xm-select:hover,
-xm-select:focus {
-  border-color: #C0C4CC;
-}
-xm-select > .xm-tips {
-  color: #999999;
-  padding: 0 10px;
-  position: absolute;
-  display: flex;
-  height: 100%;
-  align-items: center;
-}
-xm-select > .xm-icon {
-  display: inline-block;
-  overflow: hidden;
-  position: absolute;
-  width: 0;
-  height: 0;
-  right: 10px;
-  top: 50%;
-  margin-top: -3px;
-  cursor: pointer;
-  border: 6px dashed transparent;
-  border-top-color: #C2C2C2;
-  border-top-style: solid;
-  transition: all 0.3s;
-  -webkit-transition: all 0.3s;
-}
-xm-select > .xm-icon-expand {
-  margin-top: -9px;
-  transform: rotate(180deg);
-}
-xm-select > .xm-label.single-row {
-  position: absolute;
-  top: 0;
-  bottom: 0px;
-  left: 0px;
-  right: 30px;
-  overflow: auto hidden;
-}
-xm-select > .xm-label.single-row .scroll {
-  overflow-y: hidden;
-}
-xm-select > .xm-label.single-row .label-content {
-  flex-wrap: nowrap;
-  white-space: nowrap;
-}
-xm-select > .xm-label.auto-row .label-content {
-  flex-wrap: wrap;
-  padding-right: 30px !important;
-}
-xm-select > .xm-label.auto-row .xm-label-block > span {
-  white-space: unset;
-  height: 100%;
-}
-xm-select > .xm-label .scroll .label-content {
-  display: flex;
-  padding: 3px 10px;
-}
-xm-select > .xm-label .xm-label-block {
-  display: flex;
-  position: relative;
-  padding: 0px 5px;
-  margin: 2px 5px 2px 0;
-  border-radius: 3px;
-  align-items: baseline;
-  color: #FFF;
-}
-xm-select > .xm-label .xm-label-block > span {
-  display: flex;
-  color: #FFF;
-  white-space: nowrap;
-}
-xm-select > .xm-label .xm-label-block > i {
-  color: #FFF;
-  margin-left: 8px;
-  font-size: 12px;
-  cursor: pointer;
-  display: flex;
-}
-xm-select > .xm-label .xm-label-block.disabled {
-  background-color: #C2C2C2 !important;
-  cursor: no-drop !important;
-}
-xm-select > .xm-label .xm-label-block.disabled > i {
-  cursor: no-drop !important;
-}
-xm-select > .xm-body {
-  position: absolute;
-  left: 0;
-  top: 42px;
-  padding: 5px 0;
-  z-index: 999;
-  width: 100%;
-  min-width: fit-content;
-  border: 1px solid #E6E6E6;
-  background-color: #fff;
-  border-radius: 2px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
-  animation-name: xm-upbit;
-  animation-duration: 0.3s;
-  animation-fill-mode: both;
-}
-xm-select > .xm-body .scroll-body {
-  overflow-x: hidden;
-  overflow-y: auto;
-}
-xm-select > .xm-body .scroll-body::-webkit-scrollbar {
-  width: 8px;
-}
-xm-select > .xm-body .scroll-body::-webkit-scrollbar-track {
-  -webkit-border-radius: 2em;
-  -moz-border-radius: 2em;
-  -ms-border-radius: 2em;
-  border-radius: 2em;
-  background-color: #FFF;
-}
-xm-select > .xm-body .scroll-body::-webkit-scrollbar-thumb {
-  -webkit-border-radius: 2em;
-  -moz-border-radius: 2em;
-  -ms-border-radius: 2em;
-  border-radius: 2em;
-  background-color: #C2C2C2;
-}
-xm-select > .xm-body.up {
-  top: auto;
-  bottom: 42px;
-}
-xm-select > .xm-body.relative {
-  position: relative;
-  display: block !important;
-  top: 0;
-  box-shadow: none;
-  border: none;
-  animation-name: none;
-  animation-duration: 0;
-  min-width: 100%;
-}
-xm-select > .xm-body .xm-group {
-  cursor: default;
-}
-xm-select > .xm-body .xm-group-item {
-  display: inline-block;
-  cursor: pointer;
-  padding: 0 10px;
-  color: #999;
-  font-size: 12px;
-}
-xm-select > .xm-body .xm-option {
-  display: flex;
-  align-items: center;
-  position: relative;
-  padding: 0 10px;
-  cursor: pointer;
-}
-xm-select > .xm-body .xm-option-icon {
-  color: transparent;
-  display: flex;
-  border: 1px solid #E6E6E6;
-  border-radius: 3px;
-  justify-content: center;
-  align-items: center;
-}
-xm-select > .xm-body .xm-option-icon.xm-custom-icon {
-  color: unset;
-  border: unset;
-}
-xm-select > .xm-body .xm-option-icon-hidden {
-  margin-right: -10px;
-}
-xm-select > .xm-body .xm-option-icon.xm-icon-danx {
-  border-radius: 100%;
-}
-xm-select > .xm-body .xm-option-content {
-  display: flex;
-  position: relative;
-  padding-left: 15px;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  ;
-  width: calc(100% - 20px);
-}
-xm-select > .xm-body .xm-option.hide-icon .xm-option-content {
-  padding-left: 0;
-}
-xm-select > .xm-body .xm-option.selected.hide-icon .xm-option-content {
-  color: #FFF !important;
-}
-xm-select > .xm-body .xm-option .loader {
-  width: 0.8em;
-  height: 0.8em;
-  margin-right: 6px;
-  color: #C2C2C2;
-}
-xm-select > .xm-body .xm-select-empty {
-  text-align: center;
-  color: #999;
-}
-xm-select > .xm-body .disabled {
-  cursor: no-drop;
-}
-xm-select > .xm-body .disabled:hover {
-  background-color: #FFF;
-}
-xm-select > .xm-body .disabled .xm-option-icon {
-  border-color: #C2C2C2 !important;
-}
-xm-select > .xm-body .disabled .xm-option-content {
-  color: #C2C2C2 !important;
-}
-xm-select > .xm-body .disabled.selected > .xm-option-icon {
-  color: #C2C2C2 !important;
-}
-xm-select > .xm-body .xm-search {
-  background-color: #FFF !important;
-  position: relative;
-  padding: 0 10px;
-  margin-bottom: 5px;
-  cursor: pointer;
-}
-xm-select > .xm-body .xm-search > i {
-  position: absolute;
-  /* color: ; */
-}
-xm-select > .xm-body .xm-search-input {
-  border: none;
-  border-bottom: 1px solid #E6E6E6;
-  padding-left: 27px;
-  cursor: text;
-}
-xm-select > .xm-body .xm-paging {
-  padding: 0 10px;
-  display: flex;
-  margin-top: 5px;
-}
-xm-select > .xm-body .xm-paging > span:first-child {
-  border-radius: 2px 0 0 2px;
-}
-xm-select > .xm-body .xm-paging > span:last-child {
-  border-radius: 0 2px 2px 0;
-}
-xm-select > .xm-body .xm-paging > span {
-  display: flex;
-  flex: auto;
-  justify-content: center;
-  vertical-align: middle;
-  margin: 0 -1px 0 0;
-  background-color: #fff;
-  color: #333;
-  font-size: 12px;
-  border: 1px solid #e2e2e2;
-  flex-wrap: nowrap;
-  width: 100%;
-  overflow: hidden;
-  min-width: 50px;
-}
-xm-select > .xm-body .xm-toolbar {
-  padding: 0 10px;
-  display: flex;
-  margin: -3px 0;
-  cursor: default;
-}
-xm-select > .xm-body .xm-toolbar .toolbar-tag {
-  cursor: pointer;
-  display: flex;
-  margin-right: 20px;
-  /* color: ; */
-  align-items: baseline;
-}
-xm-select > .xm-body .xm-toolbar .toolbar-tag:hover {
-  opacity: 0.8;
-}
-xm-select > .xm-body .xm-toolbar .toolbar-tag:active {
-  opacity: 1;
-}
-xm-select > .xm-body .xm-toolbar .toolbar-tag > i {
-  margin-right: 2px;
-  font-size: 14px;
-}
-xm-select > .xm-body .xm-toolbar .toolbar-tag:last-child {
-  margin-right: 0;
-}
-xm-select > .xm-body .xm-body-custom {
-  line-height: initial;
-  cursor: default;
-}
-xm-select > .xm-body .xm-body-custom * {
-  box-sizing: initial;
-}
-xm-select > .xm-body .xm-tree {
-  position: relative;
-}
-xm-select > .xm-body .xm-tree-icon {
-  display: inline-block;
-  margin-right: 3px;
-  cursor: pointer;
-  border: 6px dashed transparent;
-  border-left-color: #C2C2C2;
-  border-left-style: solid;
-  transition: all 0.3s;
-  -webkit-transition: all 0.3s;
-  z-index: 2;
-  visibility: hidden;
-}
-xm-select > .xm-body .xm-tree-icon.expand {
-  margin-top: 3px;
-  margin-right: 5px;
-  margin-left: -2px;
-  transform: rotate(90deg);
-}
-xm-select > .xm-body .xm-tree-icon.xm-visible {
-  visibility: visible;
-}
-xm-select > .xm-body .xm-tree .left-line {
-  position: absolute;
-  left: 13px;
-  width: 0;
-  z-index: 1;
-  border-left: 1px dotted #c0c4cc !important;
-}
-xm-select > .xm-body .xm-tree .top-line {
-  position: absolute;
-  left: 13px;
-  height: 0;
-  z-index: 1;
-  border-top: 1px dotted #c0c4cc !important;
-}
-xm-select > .xm-body .xm-tree .xm-tree-icon + .top-line {
-  margin-left: 1px;
-}
-xm-select > .xm-body .scroll-body > .xm-tree > .xm-option > .top-line,
-xm-select > .xm-body .scroll-body > .xm-option > .top-line {
-  width: 0 !important;
-}
-xm-select > .xm-body .xm-cascader-box {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  bottom: 0;
-  padding: 5px 0;
-  border: 1px solid #E6E6E6;
-  background-color: #fff;
-  border-radius: 2px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
-  margin: -1px;
-}
-xm-select > .xm-body .xm-cascader-box::before {
-  content: ' ';
-  position: absolute;
-  width: 0;
-  height: 0;
-  border: 6px solid transparent;
-  border-right-color: #E6E6E6;
-  top: 10px;
-  left: -12px;
-}
-xm-select > .xm-body .xm-cascader-box::after {
-  content: ' ';
-  position: absolute;
-  width: 0;
-  height: 0;
-  border: 6px solid transparent;
-  border-right-color: #fff;
-  top: 10px;
-  left: -11px;
-}
-xm-select > .xm-body .xm-cascader-scroll {
-  height: 100%;
-  overflow-x: hidden;
-  overflow-y: auto;
-}
-xm-select > .xm-body.cascader {
-  width: unset;
-  min-width: unset;
-}
-xm-select > .xm-body.cascader .xm-option-content {
-  padding-left: 8px;
-}
-xm-select > .xm-body.cascader .disabled .xm-right-arrow {
-  color: #C2C2C2 !important;
-}
-xm-select > .xm-body.cascader .hide-icon.disabled .xm-right-arrow {
-  color: #999 !important;
-}
-xm-select .xm-input {
-  cursor: pointer;
-  border-radius: 2px;
-  border-width: 1px;
-  border-style: solid;
-  border-color: #E6E6E6;
-  display: block;
-  width: 100%;
-  box-sizing: border-box;
-  background-color: #FFF;
-  line-height: 1.3;
-  padding-left: 10px;
-  outline: 0;
-  user-select: text;
-  -ms-user-select: text;
-  -moz-user-select: text;
-  -webkit-user-select: text;
-}
-xm-select .dis {
-  display: none;
-}
-xm-select .loading {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(255, 255, 255, 0.6);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-xm-select .loader {
-  border: 0.2em dotted currentcolor;
-  border-radius: 50%;
-  -webkit-animation: 1s loader linear infinite;
-  animation: 1s loader linear infinite;
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  color: inherit;
-  vertical-align: middle;
-  pointer-events: none;
-}
-xm-select .xm-select-default {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  border: none;
-  visibility: hidden;
-}
-xm-select .xm-select-disabled {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  bottom: 0;
-  cursor: no-drop;
-  z-index: 2;
-  opacity: 0.3;
-  background-color: #FFF;
-}
-xm-select .item--divided {
-  border-top: 1px solid #ebeef5;
-  width: calc(100% - 20px);
-  cursor: initial;
-}
-xm-select .xm-right-arrow {
-  position: absolute;
-  /* color: ; */
-  right: 5px;
-  top: -1px;
-  font-weight: 700;
-  transform: scale(0.6, 1);
-}
-xm-select .xm-right-arrow::after {
-  content: '>';
-}
-xm-select[size='large'] {
-  min-height: 40px;
-  line-height: 40px;
-}
-xm-select[size='large'] .xm-input {
-  height: 40px;
-}
-xm-select[size='large'] .xm-label .scroll .label-content {
-  line-height: 34px;
-}
-xm-select[size='large'] .xm-label .xm-label-block {
-  height: 30px;
-  line-height: 30px;
-}
-xm-select[size='large'] .xm-body .xm-option .xm-option-icon {
-  height: 20px;
-  width: 20px;
-  font-size: 20px;
-}
-xm-select[size='large'] .xm-paging > span {
-  height: 34px;
-  line-height: 34px;
-}
-xm-select[size='large'] .xm-tree .left-line {
-  height: 100%;
-  bottom: 20px;
-}
-xm-select[size='large'] .xm-tree .left-line-group {
-  height: calc(100% - 40px);
-}
-xm-select[size='large'] .xm-tree .xm-tree-icon.xm-hidden + .top-line {
-  top: 19px;
-}
-xm-select[size='large'] .item--divided {
-  margin: 10px;
-}
-xm-select {
-  min-height: 36px;
-  line-height: 36px;
-}
-xm-select .xm-input {
-  height: 36px;
-}
-xm-select .xm-label .scroll .label-content {
-  line-height: 30px;
-}
-xm-select .xm-label .xm-label-block {
-  height: 26px;
-  line-height: 26px;
-}
-xm-select .xm-body .xm-option .xm-option-icon {
-  height: 18px;
-  width: 18px;
-  font-size: 18px;
-}
-xm-select .xm-paging > span {
-  height: 30px;
-  line-height: 30px;
-}
-xm-select .xm-tree .left-line {
-  height: 100%;
-  bottom: 18px;
-}
-xm-select .xm-tree .left-line-group {
-  height: calc(100% - 36px);
-}
-xm-select .xm-tree .xm-tree-icon.xm-hidden + .top-line {
-  top: 17px;
-}
-xm-select .item--divided {
-  margin: 9px;
-}
-xm-select[size='small'] {
-  min-height: 32px;
-  line-height: 32px;
-}
-xm-select[size='small'] .xm-input {
-  height: 32px;
-}
-xm-select[size='small'] .xm-label .scroll .label-content {
-  line-height: 26px;
-}
-xm-select[size='small'] .xm-label .xm-label-block {
-  height: 22px;
-  line-height: 22px;
-}
-xm-select[size='small'] .xm-body .xm-option .xm-option-icon {
-  height: 16px;
-  width: 16px;
-  font-size: 16px;
-}
-xm-select[size='small'] .xm-paging > span {
-  height: 26px;
-  line-height: 26px;
-}
-xm-select[size='small'] .xm-tree .left-line {
-  height: 100%;
-  bottom: 16px;
-}
-xm-select[size='small'] .xm-tree .left-line-group {
-  height: calc(100% - 32px);
-}
-xm-select[size='small'] .xm-tree .xm-tree-icon.xm-hidden + .top-line {
-  top: 15px;
-}
-xm-select[size='small'] .item--divided {
-  margin: 8px;
-}
-xm-select[size='mini'] {
-  min-height: 28px;
-  line-height: 28px;
-}
-xm-select[size='mini'] .xm-input {
-  height: 28px;
-}
-xm-select[size='mini'] .xm-label .scroll .label-content {
-  line-height: 22px;
-}
-xm-select[size='mini'] .xm-label .xm-label-block {
-  height: 18px;
-  line-height: 18px;
-}
-xm-select[size='mini'] .xm-body .xm-option .xm-option-icon {
-  height: 14px;
-  width: 14px;
-  font-size: 14px;
-}
-xm-select[size='mini'] .xm-paging > span {
-  height: 22px;
-  line-height: 22px;
-}
-xm-select[size='mini'] .xm-tree .left-line {
-  height: 100%;
-  bottom: 14px;
-}
-xm-select[size='mini'] .xm-tree .left-line-group {
-  height: calc(100% - 28px);
-}
-xm-select[size='mini'] .xm-tree .xm-tree-icon.xm-hidden + .top-line {
-  top: 13px;
-}
-xm-select[size='mini'] .item--divided {
-  margin: 7px;
-}
-.video-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-    width: 100%;
-    margin: 0 auto;
-    padding: 2rem;
-}
-.video-item {
-    background: #fff;
-    border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    overflow: hidden;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    position: relative;
-}
-.video-item:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-}
-.prompt-text {
-    position: absolute;
-    /* bottom: 0; */
-    top: 0;
-    left: 0;
-    right: 0;
-    padding: 1rem;
-    font-size: 0.9rem;
-    line-height: 1.5;
-    color: #fff;
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.6), transparent);
-    opacity: 0;
-    transform: translateY(-100%);
-    transition: opacity 0.3s ease, transform 0.3s ease;
-}
-.video-item:hover .prompt-text {
-    opacity: 1;
-    transform: translateY(0);
-}
-.prompt-text {
-    text-align: left;
-    /* text-align: center; */
-    /* margin-top: 10px; */
-}
-.layui-form-pane xm-select {
-  margin: -1px -1px -1px 0;
-}
-
-</style></head>
-
-
-
-<body class="showcase-page">
-<!-- Active showcase layout. The previous demo sections were removed. -->
-
-<style>
-  :root {
-    --ink: #18212f;
-    --muted: #667085;
-    --line: #e7eaf0;
-    --soft: #f7f8fb;
-    --accent: #4f46e5;
-    --accent-soft: #eef0ff;
-  }
-
-  body.showcase-page {
-    max-width: 1440px;
-    margin: 0 auto;
-    color: var(--ink);
-    background: #fff;
-    font-family: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  }
-
-  .showcase-page .section { padding: 4.5rem 1.5rem; }
-  .showcase-page .hero.showcase-hero {
-    background: #fbfcfe;
-    border-bottom: 1px solid var(--line);
-  }
-  .showcase-hero .hero-body { padding: 6rem 1.5rem 5.5rem; }
-  .eyebrow {
-    color: var(--accent);
-    font-size: .78rem;
-    font-weight: 800;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    margin-bottom: 1rem;
-  }
-  .showcase-title {
-    max-width: 1080px;
-    margin-left: auto;
-    margin-right: auto;
-    font-size: clamp(2.25rem, 5vw, 4.4rem);
-    line-height: 1.08;
-    letter-spacing: 0;
-    margin-bottom: 1.25rem !important;
-  }
-  .showcase-subtitle {
-    color: var(--muted);
-    font-size: clamp(1rem, 1.8vw, 1.3rem);
-    max-width: 760px;
-    line-height: 1.65;
-    margin: 0 auto 1.75rem;
-  }
-  .hero-pills { display: flex; justify-content: center; flex-wrap: wrap; gap: .6rem; }
-  .hero-pill {
-    border: 1px solid #dfe3f5;
-    background: rgba(255,255,255,.78);
-    border-radius: 999px;
-    color: #46506a;
-    font-size: .82rem;
-    padding: .45rem .85rem;
-  }
-
-  .section-heading { margin-bottom: 2rem; }
-  .section-heading h2 { letter-spacing: -.025em; margin-bottom: .55rem !important; }
-  .section-heading p { color: var(--muted); max-width: 700px; margin: 0 auto; line-height: 1.6; }
-  .abstract-panel { background: #fff; }
-  .abstract-copy { max-width: 980px; margin: 0 auto; color: #3c4659; font-size: 1rem; line-height: 1.85; text-align: justify; }
-  .results-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem;
-  }
-  .result-card {
-    position: relative;
-    overflow: visible;
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    background: #fff;
-    box-shadow: 0 8px 25px rgba(28, 36, 64, .055);
-    transition: transform .2s ease, box-shadow .2s ease;
-  }
-  .result-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(28, 36, 64, .12); z-index: 4; }
-  .result-media { aspect-ratio: 16 / 10; overflow: hidden; border-radius: 15px 15px 0 0; background: #111827; }
-  .result-media video { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .result-meta { padding: .95rem 1rem 1rem; }
-  .result-meta h3 { font-size: 1rem; margin: 0 0 .25rem; font-weight: 700; }
-  .result-meta p { color: var(--muted); font-size: .82rem; margin: 0; }
-  .prompt-popover {
-    position: absolute;
-    left: .75rem;
-    right: .75rem;
-    bottom: 4.45rem;
-    padding: .9rem 1rem;
-    border: 1px solid rgba(255,255,255,.25);
-    border-radius: 12px;
-    background: rgba(17, 24, 39, .94);
-    color: #f8fafc;
-    font-size: .78rem;
-    line-height: 1.5;
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(8px);
-    transition: opacity .18s ease, transform .18s ease;
-  }
-  .result-card:hover .prompt-popover { opacity: 1; transform: translateY(0); }
-  .prompt-label { color: #a5b4fc; font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-
-  .method-panel { background: var(--soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .method-layout { display: flex; flex-direction: column; gap: 2rem; align-items: stretch; }
-  .method-layout > div:first-child { max-width: 960px; margin: 0 auto; }
-  .method-copy { color: var(--muted); line-height: 1.75; }
-  .method-points { display: grid; gap: .75rem; margin-top: 1.3rem; }
-  .method-point { display: flex; gap: .75rem; align-items: flex-start; color: #3c4659; font-size: .92rem; }
-  .method-point span { flex: 0 0 1.55rem; height: 1.55rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent); text-align: center; line-height: 1.55rem; font-weight: 800; }
-  .method-figure { width: min(100%, 1160px); min-height: 290px; margin: 0 auto; border-radius: 12px; background: #05070b; border: 1px solid #171b27; box-shadow: 0 15px 35px rgba(7, 10, 20, .16); display: grid; place-items: center; overflow: hidden; }
-  .method-figure img { width: 100%; height: 100%; min-height: 290px; object-fit: contain; }
-  .figure-note { color: #8b93a7; font-size: .72rem; margin-top: .6rem; text-align: center; }
-
-  .comparison-panel { background: #fff; }
-  .comparison-controls { display: flex; align-items: center; justify-content: center; gap: .7rem; margin: 0 auto 1.5rem; color: var(--muted); font-size: .86rem; }
-  .comparison-controls input { width: min(360px, 75vw); border: 1px solid #d7dce8; border-radius: 8px; padding: .55rem .7rem; color: var(--ink); background: #fff; font: inherit; }
-  .comparison-cases { display: grid; gap: 2rem; }
-  .comparison-case { border: 1px solid #dfe3ec; border-radius: 12px; background: #fbfcfe; padding: 1.2rem; }
-  .comparison-case-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
-  .comparison-case-title { margin: 0; color: var(--ink); font-size: 1.05rem; font-weight: 800; }
-  .comparison-case-prompt { color: #4b5568; font-size: .9rem; line-height: 1.5; margin: .3rem 0 0; }
-  .comparison-case-shots { flex: 0 0 auto; border: 1px solid #d7dce8; border-radius: 999px; background: #fff; color: #596579; font-size: .78rem; font-weight: 700; padding: .35rem .65rem; white-space: nowrap; }
-  .comparison-case-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
-  .comparison-case-item { min-width: 0; padding: .45rem; border: 1px solid #e1e5ed; border-radius: 8px; background: #fff; }
-  .comparison-case-item.bidirectional { border: 2px solid #d28b2c; background: #fff8eb; }
-  .comparison-case-label { min-height: 2.1rem; display: flex; align-items: center; justify-content: center; gap: .3rem; flex-wrap: wrap; margin-bottom: .4rem; color: #344054; font-size: .78rem; font-weight: 700; text-align: center; }
-  .comparison-case-item.bidirectional .comparison-case-label { color: #8a5310; }
-  .comparison-case-item video, .comparison-case-placeholder { display: block; width: 100%; aspect-ratio: 16 / 10; border-radius: 6px; background: #111827; }
-  .comparison-case-placeholder { display: grid; place-items: center; border: 1px dashed #cfd5e4; background: #f8fafc; color: #98a2b3; font-size: .72rem; text-align: center; padding: .5rem; }
-  .comparison-case-badge { border: 1px solid #e6b96f; border-radius: 999px; background: #fff0cf; color: #8a5310; font-size: .58rem; line-height: 1.2; padding: .2rem .35rem; white-space: nowrap; }
-  .comparison-case-item.ours { border: 2px solid #3b82f6; background: #eff6ff; }
-  .comparison-case-item.ours .comparison-case-label { color: #1d4ed8; }
-  .comparison-case-badge.ours-badge { border: 1px solid #93c5fd;  border-radius: 999px; background: #dbeafe; color: #1d4ed8; font-size: .58rem; line-height: 1.2; padding: .2rem .35rem; white-space: nowrap; }
-
-  .showcase-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; padding: 2rem 1.5rem; text-align: center; }
-  @media (max-width: 960px) {
-    .results-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (max-width: 640px) {
-    .showcase-page .section { padding: 3rem 1rem; }
-    .results-grid { grid-template-columns: 1fr; }
-    .comparison-case-header { display: block; }
-    .comparison-case-shots { display: inline-block; margin-top: .65rem; }
-    .comparison-case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-</style>
-
-<style>
-  /* Cinematic visual layer for the active project page. */
-  :root {
-    --ink: #f4f7ff;
-    --muted: #97a3ba;
-    --line: rgba(148, 163, 184, .18);
-    --soft: #0a0f1b;
-    --surface: #0d1424;
-    --accent: #9b87f5;
-    --accent-strong: #7c5cff;
-    --accent-cyan: #28d7e5;
-    --accent-soft: rgba(155, 135, 245, .14);
-  }
-  body.showcase-page {
-    max-width: none;
-    min-height: 100vh;
-    margin: 0;
-    overflow-x: hidden;
-    color: var(--ink);
-    background: radial-gradient(circle at 12% 8%, rgba(124,92,255,.16), transparent 30rem), radial-gradient(circle at 88% 24%, rgba(40,215,229,.1), transparent 32rem), #050811;
-  }
-  body.showcase-page::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-image: linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
-    background-size: 44px 44px;
-  }
-  body.showcase-page > .showcase-page { max-width: 1600px; margin: 0 auto; }
-  .showcase-page .container.is-fluid { width: min(100%, 1420px); margin: 0 auto; }
-  .showcase-page .section { padding: 5rem 2rem; }
-  .showcase-page .title { color: var(--ink); }
-
-  .showcase-page .hero.showcase-hero {
-    position: relative;
-    overflow: hidden;
-    border-bottom-color: var(--line);
-    background: radial-gradient(circle at 50% -20%, rgba(155,135,245,.26), transparent 48%), linear-gradient(180deg, rgba(13,20,36,.96), rgba(5,8,17,.78));
-  }
-  .showcase-page .hero.showcase-hero::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: 0;
-    width: min(72vw, 920px);
-    height: 1px;
-    transform: translateX(-50%);
-    background: linear-gradient(90deg, transparent, var(--accent-strong), var(--accent-cyan), transparent);
-    box-shadow: 0 0 28px rgba(40,215,229,.5);
-  }
-  .showcase-hero .hero-body { position: relative; z-index: 1; padding: 6.5rem 2rem 5.75rem; }
-  .eyebrow { color: #b6a9ff; letter-spacing: .2em; text-shadow: 0 0 24px rgba(155,135,245,.5); }
-  .publication-title { max-width: 1120px; margin-right: auto; margin-left: auto; color: var(--ink) !important; font-weight: 650 !important; letter-spacing: -.035em; line-height: 1.07; text-wrap: balance; text-shadow: 0 10px 42px rgba(0,0,0,.35); }
-  .rainbow-word { color: transparent; background: linear-gradient(100deg, #b8a8ff, #7c8cff 42%, #31dce6); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 20px rgba(124,92,255,.24)); }
-  .publication-authors, .publication-authors p { color: #c3cada; }
-  .publication-authors a { color: #c4b5fd; transition: color .2s ease, text-shadow .2s ease; }
-  .publication-authors a:hover { color: #67e8f9; text-shadow: 0 0 18px rgba(40,215,229,.38); }
-  .hero-pill { border-color: rgba(166,148,255,.28); background: rgba(18,27,47,.72); color: #d8dcf0; box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 8px 28px rgba(0,0,0,.18); backdrop-filter: blur(12px); }
-  .publication-links .button.is-dark { border: 1px solid rgba(255,255,255,.16); background: linear-gradient(135deg, rgba(124,92,255,.94), rgba(54,107,225,.94)); color: #fff; box-shadow: 0 12px 30px rgba(74,62,180,.28); transition: transform .2s ease, box-shadow .2s ease; }
-  .publication-links .button.is-dark:hover { transform: translateY(-2px); box-shadow: 0 16px 38px rgba(74,62,180,.42); }
-
-  .section-heading { margin-bottom: 2.5rem; }
-  .section-heading h2 { letter-spacing: -.035em; }
-  .section-heading h2::after { content: ""; display: block; width: 54px; height: 3px; margin: .8rem auto 0; border-radius: 999px; background: linear-gradient(90deg, var(--accent-strong), var(--accent-cyan)); box-shadow: 0 0 18px rgba(40,215,229,.32); }
-  .section-heading p { color: var(--muted); }
-  .teaser-panel { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); background: radial-gradient(circle at 50% 0%, rgba(40,215,229,.08), transparent 32rem), rgba(5,8,17,.62); }
-  .teaser-panel::before { content: ""; position: absolute; top: 10%; left: 50%; width: min(70vw, 900px); height: 220px; transform: translateX(-50%); border-radius: 50%; background: rgba(124,92,255,.11); filter: blur(90px); pointer-events: none; }
-  .teaser-shell { position: relative; width: min(100%, 1280px); margin: 0 auto; padding: .55rem; overflow: hidden; border: 1px solid rgba(155,135,245,.3); border-radius: 20px; background: linear-gradient(145deg, rgba(16,24,42,.98), rgba(3,6,12,.98)); box-shadow: 0 30px 90px rgba(0,0,0,.42), 0 0 46px rgba(124,92,255,.1), inset 0 1px 0 rgba(255,255,255,.05); }
-  .teaser-shell::before { content: ""; position: absolute; inset: 0 12% auto; z-index: 1; height: 2px; background: linear-gradient(90deg, transparent, var(--accent-strong), var(--accent-cyan), transparent); box-shadow: 0 0 22px rgba(40,215,229,.42); pointer-events: none; }
-  .teaser-shell video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; background: #02040a; object-fit: contain; }
-  .abstract-panel { border-bottom: 1px solid var(--line); background: rgba(9,14,25,.72); }
-  .abstract-copy { max-width: 1040px; padding: 1.8rem 2rem; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(145deg, rgba(18,27,47,.78), rgba(10,15,27,.72)); box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 24px 70px rgba(0,0,0,.18); color: #c4ccdc; line-height: 1.9; }
-
-  #results { background: radial-gradient(circle at 50% 0%, rgba(124,92,255,.09), transparent 34rem); }
-  .results-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; align-items: start; }
-  .result-card { overflow: hidden; border-color: var(--line); border-radius: 18px; background: linear-gradient(155deg, rgba(18,27,47,.96), rgba(10,15,27,.98)); box-shadow: 0 18px 46px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.035); isolation: isolate; animation: card-reveal .55s backwards; animation-delay: min(calc(var(--card-index, 0) * 45ms), 500ms); transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease; }
-  .result-card::before { content: ""; position: absolute; inset: 0 0 auto; z-index: 2; height: 2px; background: linear-gradient(90deg, transparent, var(--accent-strong), var(--accent-cyan), transparent); opacity: .42; transition: opacity .28s ease; }
-  .result-card:hover { z-index: 4; transform: translateY(-6px); border-color: rgba(155,135,245,.38); box-shadow: 0 26px 65px rgba(0,0,0,.36), 0 0 36px rgba(124,92,255,.08); }
-  .result-card:hover::before, .result-card.prompt-open::before { opacity: 1; }
-  .result-media { position: relative; border-radius: 17px 17px 0 0; background: #02040a; }
-  .result-media::after { content: ""; position: absolute; inset: auto 0 0; height: 42%; pointer-events: none; background: linear-gradient(to top, rgba(7,11,21,.5), transparent); }
-  .result-media video { transition: transform .45s ease, filter .45s ease; }
-  .result-card:hover .result-media video { transform: scale(1.015); filter: saturate(1.06) contrast(1.02); }
-  .result-meta { padding: 1.05rem 1.1rem 1rem; }
-  .result-meta h3 { color: #f2f5ff; margin-bottom: .35rem; font-weight: 760; letter-spacing: -.01em; }
-  .result-meta p { color: var(--muted); line-height: 1.45; }
-
-  .prompt-toggle { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-top: .9rem; padding: .58rem .72rem; border: 1px solid rgba(155,135,245,.2); border-radius: 10px; background: rgba(155,135,245,.07); color: #c9c0ff; cursor: pointer; font: inherit; font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; transition: border-color .2s ease, background .2s ease, color .2s ease; }
-  .prompt-toggle:hover, .prompt-toggle:focus-visible { outline: none; border-color: rgba(40,215,229,.42); background: rgba(40,215,229,.08); color: #8cecf3; }
-  .prompt-toggle-icon { position: relative; width: 1rem; height: 1rem; flex: 0 0 1rem; border-radius: 50%; background: rgba(255,255,255,.07); }
-  .prompt-toggle-icon::before, .prompt-toggle-icon::after { content: ""; position: absolute; top: 50%; left: 50%; width: 7px; height: 1px; background: currentColor; transform: translate(-50%, -50%); transition: transform .28s ease; }
-  .prompt-toggle-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
-  .result-card.prompt-open .prompt-toggle-icon::after { transform: translate(-50%, -50%); }
-  .prompt-panel { position: static; max-height: 0; overflow: hidden; opacity: 0; pointer-events: none; border-top: 1px solid transparent; background: linear-gradient(180deg, rgba(124,92,255,.055), rgba(40,215,229,.025)); transform: none; transition: max-height .38s cubic-bezier(.2,.7,.2,1), opacity .25s ease, border-color .25s ease; }
-  .result-card.prompt-open .prompt-panel { max-height: 320px; opacity: 1; pointer-events: auto; border-color: var(--line); }
-  .prompt-panel-inner { margin: 1rem; padding: .9rem 1rem; border-left: 2px solid var(--accent-strong); border-radius: 0 10px 10px 0; background: rgba(4,8,17,.48); color: #cbd3e3; font-size: .78rem; line-height: 1.65; }
-  .prompt-panel-inner p { margin: 0; }
-
-  .method-panel { border-color: var(--line); background: rgba(9,14,25,.74); }
-  .method-copy { color: var(--muted); }
-  .method-point { padding: .8rem .9rem; border: 1px solid var(--line); border-radius: 12px; background: rgba(18,27,47,.52); color: #c4ccdc; }
-  .method-point span { border: 1px solid rgba(155,135,245,.3); background: var(--accent-soft); color: #c4b5fd; box-shadow: 0 0 18px rgba(124,92,255,.16); }
-  .method-figure { padding: .55rem; border-color: rgba(155,135,245,.22); border-radius: 16px; background: linear-gradient(145deg, #090d17, #04060b); box-shadow: 0 24px 70px rgba(0,0,0,.34), 0 0 40px rgba(124,92,255,.08); }
-  .method-figure img { border-radius: 10px; filter: brightness(.7) contrast(.94) saturate(.88); transition: filter .25s ease; }
-  .method-figure:hover img { filter: brightness(.76) contrast(.96) saturate(.92); }
-
-  #BibTeX { border-top: 1px solid var(--line); background: linear-gradient(180deg, rgba(9,14,25,.76), rgba(4,7,14,.94)); }
-  #BibTeX pre { position: relative; overflow-x: auto; padding: 1.35rem 1.5rem; border: 1px solid rgba(155,135,245,.22); border-radius: 16px; background: linear-gradient(145deg, rgba(12,18,31,.98), rgba(5,8,15,.98)); color: #cbd5e1; box-shadow: 0 22px 60px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.035); }
-  #BibTeX pre::before { content: ""; display: block; width: 42px; height: 8px; margin-bottom: 1rem; background: radial-gradient(circle at 4px 4px, #ff6b7a 0 4px, transparent 4.5px), radial-gradient(circle at 21px 4px, #f7c65d 0 4px, transparent 4.5px), radial-gradient(circle at 38px 4px, #58d6a8 0 4px, transparent 4.5px); }
-  #BibTeX pre code { padding: 0; background: transparent; color: inherit; font-size: .82rem; line-height: 1.7; }
-
-  .comparison-panel { background: rgba(5,8,17,.62); }
-  .comparison-case { border-color: var(--line); border-radius: 16px; background: linear-gradient(145deg, rgba(18,27,47,.72), rgba(9,14,25,.82)); box-shadow: 0 20px 55px rgba(0,0,0,.2); }
-  .comparison-case-prompt { color: #aab4c8; }
-  .comparison-case-shots { border-color: rgba(155,135,245,.26); background: var(--accent-soft); color: #c4b5fd; }
-  .comparison-case-item { border-color: var(--line); border-radius: 10px; background: rgba(5,8,17,.7); transition: transform .2s ease, border-color .2s ease; }
-  .comparison-case-item:hover { transform: translateY(-3px); border-color: rgba(155,135,245,.35); }
-  .comparison-case-label { color: #d3daea; }
-  .comparison-case-item.bidirectional { border-color: rgba(245,158,11,.48); background: rgba(120,74,12,.12); }
-  .comparison-case-item.bidirectional .comparison-case-label { color: #f9c97b; }
-  .comparison-case-item.ours { border-color: rgba(40,215,229,.52); background: rgba(40,215,229,.075); }
-  .comparison-case-item.ours .comparison-case-label { color: #82edf4; }
-  .comparison-case-badge { border-color: rgba(245,158,11,.45); background: rgba(245,158,11,.12); color: #f9c97b; }
-  .comparison-case-badge.ours-badge { border-color: rgba(40,215,229,.42); background: rgba(40,215,229,.12); color: #82edf4; }
-  .comparison-case-placeholder { border-color: #3a465d; background: #0b1120; color: #7f8ba2; }
-  .showcase-footer { border-color: var(--line); background: rgba(4,7,14,.78); color: var(--muted); padding: 2.2rem 1.5rem; }
-
-  @keyframes card-reveal { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
-  @media (max-width: 960px) { .results-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 640px) {
-    .showcase-page .section { padding: 3.5rem 1rem; }
-    .showcase-hero .hero-body { padding: 4.5rem 1rem 4rem; }
-    .abstract-copy { padding: 1.25rem; text-align: left; }
-    .results-grid { grid-template-columns: 1fr; }
-  }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
-</style>
-
-<div class="showcase-page">
-  <!-- <section class="hero showcase-hero">
-    <div class="hero-body has-text-centered">
-      <p class="eyebrow">Autoregressive Multi-Shot Video Generation</p>
-      <h1 class="title showcase-title">CineMem:<br><span class="rainbow-word">Attention-Aligned Fine-grained Memory Retrieval for Multi-Shot Long Video Generation</span></h1>
-      <p class="showcase-subtitle">An online-clustered KV cache with query-adaptive retrieval for preserving long-range consistency and coherent semantic flow across multi-shot video generation.</p>
-      <div class="hero-pills">
-        <span class="hero-pill">Online-clustered KV cache</span>
-        <span class="hero-pill">Query-adaptive retrieval</span>
-        <span class="hero-pill">Long-range inter-shot consistency</span>
-      </div>
+  <meta name="description" content="Explore CineMem, an attention-aligned memory retrieval framework for autoregressive multi-shot video generation. Watch 24 examples and compare eight methods.">
+  <meta name="theme-color" content="#07080B">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2307080B'/%3E%3Cpath fill='%23F5B749' d='M3 5h26v22H3zM7 9v14h18V9zM13 11l8 5-8 5z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="./assets/css/styles.css">
+  <script defer src="./assets/js/data.js"></script>
+  <script defer src="./assets/js/app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <defs>
+      <g id="film"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 4v16M18 4v16M2 9h4m-4 6h4M18 9h4m-4 6h4"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></g>
+      <g id="doc"><path d="M14 2H5v20h14V7zm0 0v6h5M9 12h6m-6 4h5"/></g>
+      <g id="copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></g>
+      <g id="lab"><path d="m5 6 8 5m2-1 3-5m-3 8 3 6M5 18l8-6"/><circle cx="4" cy="5" r="2"/><circle cx="4" cy="19" r="2"/><circle cx="19" cy="4" r="2"/><circle cx="19" cy="20" r="2"/><circle cx="14" cy="11.5" r="2.5"/></g>
+      <path id="expand" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>
+      <path id="play" fill="currentColor" stroke="none" d="M6 3.8q0-1 1-.5l14 8.2q1 .5 0 1L7 20.7q-1 .5-1-.5z"/>
+      <path id="pause" d="M8 5v14m8 0V5" stroke-width="4"/>
+      <path id="next" d="M4 12h16m-7-7 7 7-7 7"/>
+      <path id="prev" d="M20 12H4m7-7-7 7 7 7"/>
+      <path id="close" d="M5 5l14 14M5 19 19 5"/>
+      <path id="check" d="m4 12 5 5L20 6"/>
+      <path id="crown" d="M4 16 2 6l6 4 4-7 4 7 6-4-2 10zM5 20h14"/>
+      <path id="restart" d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/>
+      <path id="plus" d="M5 12h14m-7-7v14"/>
+    </defs>
+  </svg>
+  <a class="skip" href="#hero">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap mast">
+      <a class="brand" href="#hero"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#film"/></svg>CineMem</a>
+      <span class="tag">ICML / arXiv:2610.17926</span>
+      <nav aria-label="Sections" id="nav">
+        <a href="#teaser">Teaser</a><a href="#abstract">Abstract</a><a href="#memory-lab">Memory Lab</a><a href="#method">Method</a><a href="#gallery">Gallery</a><a href="#comparison">Comparison</a><a href="#benchmarks">Benchmarks</a><a href="#bibtex">BibTeX</a>
+      </nav>
+      <a class="btn compact" href="https://arxiv.org/abs/2610.17926">Paper <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></svg></button>
     </div>
-  </section> -->
-
-
-
-  <section class="hero showcase-hero">
-    <div class="hero-body">
-  <!--    <div class="container is-max-desktop">-->
-        <div class="container is-fullhd">
-        <div class="columns is-centered">
-          <div class="column has-text-centered">
-            <p class="eyebrow">Autoregressive Multi-Shot Video Generation</p>
-            <h1 class="title is-1 publication-title" style="font-family: 'Raleway', sans-serif; font-weight: 150;"><span class="rainbow-word">CineMem:</span> Attention-Aligned Fine-grained Memory Retrieval for Multi-Shot Long Video Generation</h1>
-            <div class="is-size-5 publication-authors">
-              <span class="author-block">
-                <p><a href="https://scholar.google.com/citations?hl=zh-CN&user=TbZZSVgAAAAJ">Xiaoxue Wu</a><sup>1,2*</sup>,</p></span>
-              <span class="author-block">
-              <span class="author-block">
-                <p><a href="https://scholar.google.com/citations?hl=zh-CN&user=XjgkiC0AAAAJ">Xinyu Gao</a><sup>3</sup>,</p></span>
-              <span class="author-block">
-              <span class="author-block">
-                <p>Fang Yu<sup>1,4</sup>,</p></span>
-              <span class="author-block">
-              <span class="author-block">
-                <p><a href="https://scholar.google.com.hk/citations?user=gFtI-8QAAAAJ">Yu Qiao</a><sup>1&dagger;</sup>,</p></span>
-              <span class="author-block">
-                <p><a href="https://scholar.google.com/citations?user=3fWSC8YAAAAJ">Xinyuan Chen</a><sup>1&dagger;</sup>,</p></span>
+    <div id="progress"></div>
+  </header>
+  <main>
+    <section id="hero" aria-labelledby="title">
+      <div class="stage">
+        <div class="backdrop"><video id="feature" poster="./assets/stills/farmhouse-1.jpg" preload="none" playsinline loop muted aria-hidden="true"></video></div>
+        <div class="wrap hero-layout">
+          <div class="credits">
+            <div class="eyebrow rec">Autoregressive multi-shot video generation</div>
+            <h1 id="title"><span>CineMem</span> <em>Attention-Aligned</em> <span>Fine-grained</span> Memory Retrieval for <span>Multi-Shot</span> Long Video Generation</h1>
+            <div class="authors">
+              <a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=TbZZSVgAAAAJ">Xiaoxue Wu<sup>1,2*</sup></a>
+              <a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=XjgkiC0AAAAJ">Xinyu Gao<sup>3</sup></a>
+              <span>Fang Yu<sup>1,4</sup></span>
+              <a href="https://scholar.google.com.hk/citations?user=gFtI-8QAAAAJ">Yu Qiao<sup>1†</sup></a>
+              <a href="https://scholar.google.com/citations?user=3fWSC8YAAAAJ">Xinyuan Chen<sup>1†</sup></a>
             </div>
-  
-            <div class="is-size-5 publication-authors">
-              <span class="author-block"><sup>1</sup>Shanghai Artificial Intelligence Laboratory&nbsp</span>
-              <span class="author-block"><sup>2</sup>Fudan University&nbsp</span>
-              <span class="author-block"><sup>3</sup>Shanghai Jiao Tong University&nbsp</span>
-              <span class="author-block"><sup>4</sup>East China Normal University&nbsp</span>
+            <div class="institutes">
+              <span><sup>1</sup> Shanghai Artificial Intelligence Laboratory</span>
+              <span><sup>2</sup> Fudan University</span>
+              <span><sup>3</sup> Shanghai Jiao Tong University</span>
+              <span><sup>4</sup> East China Normal University</span>
             </div>
-  
-              <div class="is-size-6 publication-authors">
-              <span class="author-block"><sup>*</sup>Work done during internship at Shanghai AI Laboratory</span> <span class="author-block"><sup>&dagger;</sup>Corresponding author</span>
-            </div>
-  
-            <div style="height:10px"></div>
-
-            <div class="hero-pills">
-              <span class="hero-pill">Online-clustered KV cache</span>
-              <span class="hero-pill">Query-adaptive retrieval</span>
-              <span class="hero-pill">Long-range inter-shot consistency</span>
-            </div>
-
-            <div class="column has-text-centered">
-              <div class="publication-links">
-                <!-- PDF Link. -->
-                <span class="link-block">
-                  <a href="https://arxiv.org/abs/2610.17926"
-                     class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                        <i class="fas fa-file-pdf"></i>
-                    </span>
-                    <span>Paper</span>
-                  </a>
-                </span>
-                <!-- <span class="link-block">
-                  <a href="https://github.com/UknowSth/ShotDirector"
-                     class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                        <i class="fab fa-github"></i>
-                    </span>
-                    <span>Code</span>
-                    </a>
-                </span> -->
-                <!-- <span class="link-block">
-                  <a href="https://huggingface.co/NumlockUknowSth/ShotDirector"
-                     class="external-link button is-normal is-rounded is-dark">
-                      <span class="icon">
-                        <img src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" 
-                            alt="Hugging Face" 
-                            style="height:1em; vertical-align:middle;">
-                      </span>     
-                    <span>Weights</span>
-                    </a>
-                </span> -->
-                <!-- <span class="link-block">
-                  <a href=""
-                     class="external-link button is-normal is-rounded is-dark">
-                      <span class="icon">
-                        <img src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" 
-                            alt="Hugging Face" 
-                            style="height:1em; vertical-align:middle;">
-                      </span>     
-                    <span>Dataset (Cooming Soon)</span>
-                    </a>
-                </span> -->
-              </div>
-            </div>
+            <div class="notes"><span>* Work done during internship at Shanghai AI Laboratory</span><span>† Corresponding author</span></div>
+          </div>
+          <div class="actions">
+            <a class="btn primary" href="https://arxiv.org/abs/2610.17926"><svg viewBox="0 0 24 24"><use href="#doc"/></svg>Paper (arXiv)</a>
+            <a class="btn" href="#memory-lab"><svg viewBox="0 0 24 24"><use href="#lab"/></svg>Interactive Memory Lab</a>
+            <a class="btn" href="#gallery"><svg viewBox="0 0 24 24"><use href="#film"/></svg>Screening Room (24 Videos)</a>
+            <button class="btn" data-copy><svg viewBox="0 0 24 24"><use href="#copy"/></svg>Copy BibTeX</button>
+          </div>
+          <div class="preview" role="group" aria-label="Farmhouse Evening Conversation preview">
+            <div class="frame-info"><span id="shot-label">SHOT 01 / 05</span><span id="timecode">00:00:00</span></div>
+            <div class="reel"><button class="round" id="feature-play" aria-label="Play preview"><svg viewBox="0 0 24 24"><use href="#play"/></svg></button><div id="strip"></div></div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-
-
-  <section class="section teaser-panel" id="teaser">
-    <div class="container is-fluid">
-      <div class="section-heading has-text-centered">
-        <p class="eyebrow">Method at a Glance</p>
-        <h2 class="title is-3">Teaser Video</h2>
+      <div class="wrap impact">
+        <article><h3><svg viewBox="0 0 24 24"><path d="M3 6h4c4 0 6 12 10 12h4m-3-3 3 3-3 3M3 18h4c1 0 2-1 3-3m4-6c1-2 2-3 3-3h4m-3-3 3 3-3 3"/></svg>Transition Control</h3><b>0.9960</b><p>#1 across all causal &amp; bidirectional models</p></article>
+        <article><h3><svg viewBox="0 0 24 24"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>PTCS Score</h3><b>0.8242</b><p>1.3B causal beats 14B bidirectional HoloCine 0.7385</p></article>
+        <article><h3><svg viewBox="0 0 24 24"><use href="#restart"/><path d="M12 8v5l3 1"/></svg>Revisit Consistency</h3><b>0.9054</b><p>+11.0 pts over HoloCine · +13.4 pts over ShotStream</p></article>
+        <article><h3><svg viewBox="0 0 24 24"><path d="M3 18a10 10 0 1 1 18 0H3zm9-4 5-6M6 13h1m5-7v1"/></svg>Relative Throughput</h3><b>97.0%</b><p>+10.0% PTCS vs. CausalCine at 638.82 TFLOPs</p></article>
       </div>
-      <div class="teaser-shell">
-        <video controls autoplay muted loop playsinline preload="metadata" aria-label="CineMem teaser video">
-          <source src="./static/teaser/CineMem_Teaser_v4_compressed.mp4" type="video/mp4">
-        </video>
+    </section>
+    <section id="teaser" class="wrap chapter">
+      <div class="heading"><p class="eyebrow">Method at a glance</p><h2>Cinematic <em>Teaser</em></h2></div>
+      <div class="cinema">
+        <video controls autoplay muted loop playsinline preload="metadata" aria-label="CineMem teaser" poster="./assets/stills/teaser-v5.webp" src="./static/teaser/CineMem_Teaser_v5_compressed.mp4"></video>
       </div>
-    </div>
-  </section>
-
-
-
-  <section class="section abstract-panel" id="abstract">
-    <div class="container is-fluid">
-      <div class="section-heading has-text-centered">
-        <p class="eyebrow">Paper Summary</p>
-        <h2 class="title is-3">Abstract</h2>
+      <div class="trio features">
+        <article><svg viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><h3>Online-Clustered KV Cache</h3><p>Dynamically groups historical tokens by attention-space cosine similarity across frames (with balanced split/merge), avoiding frame-level redundancy.</p></article>
+        <article><svg viewBox="0 0 24 24"><use href="#lab"/></svg><h3>Query- &amp; Head-Wise Retrieval</h3><p>Every <code>(query, head)</code> pair independently retrieves its top-28 clusters, expanding collective historical coverage to nearly 100% under a fixed budget.</p></article>
+        <article><svg viewBox="0 0 24 24"><use href="#restart"/></svg><h3>Long-Horizon Revisitation</h3><p>Recovers distant characters, clothing, and set details after multiple intervening shot cuts (A → B → C → A′), scaling cleanly to 30s+ rollouts.</p></article>
       </div>
-      <p class="abstract-copy">Autoregressive video generation relies on memory retrieval to model long-range dependencies. This capability becomes particularly critical for multi-shot generation, where models must reconcile substantial visual changes across shot transitions with persistent semantic continuity. 
-        Existing methods typically perform memory retrieval at the frame level and share the same historical context across all query tokens, overlooking heterogeneous information needs and leading to redundant retrieval and inefficient memory utilization.
-        To address these limitations, we introduce CineMem, an attention-aligned fine-grained memory retrieval framework that combines online memory organization with query-adaptive retrieval for autoregressive multi-shot video generation. 
-        Specifically, guided by intrinsic memory-access patterns revealed through attention analysis, we propose an online-clustered KV cache that organizes historical tokens into content-aware groups based on their representation similarity in the attention space, enabling more precise memory organization and retrieval. In addition, we introduce a query-level retrieval mechanism that allows each query-head pair to independently access relevant historical groups, providing broader access to historical information under a fixed retrieval budget. 
-        Together, these designs align memory retrieval with the model’s learned patterns of attention across shots, improving long-range consistency, particularly in revisitation scenarios.
-To facilitate evaluation, we further introduce a suite of task-specific, VLM-assisted metrics for faithful inter-shot consistency assessment, jointly evaluating transition execution and semantic preservation. Extensive experiments demonstrate the effectiveness of our framework.
-      </p>
-    </div>
-  </section>
-
-  <section class="section" id="results">
-    <div class="container is-fluid">
-      <div class="section-heading has-text-centered">
-        <p class="eyebrow">Qualitative Results</p>
-        <h2 class="title is-3">Autoregressive Multi-Shot Generation</h2>
-        <p>These examples illustrate how fine-grained memory retrieval helps preserve subject identity, scene semantics, and visual continuity across shot transitions.</p>
+    </section>
+    <section id="abstract" class="wrap chapter">
+      <div class="heading"><p class="eyebrow">Research context</p><h2>Abstract</h2></div>
+      <div class="abstract-layout">
+        <div class="paper">
+          <p>Autoregressive video generation relies on memory retrieval to model long-range dependencies. This capability becomes particularly critical for multi-shot generation, where models must reconcile substantial visual changes across shot transitions with persistent semantic continuity. Existing methods typically perform memory retrieval at the frame level and share the same historical context across all query tokens, overlooking heterogeneous information needs and leading to redundant retrieval and inefficient memory utilization.</p>
+          <p>To address these limitations, we introduce <strong>CineMem</strong>, an attention-aligned fine-grained memory retrieval framework that combines online memory organization with query-adaptive retrieval for autoregressive multi-shot video generation. Specifically, guided by intrinsic memory-access patterns revealed through attention analysis, we propose an online-clustered KV cache that organizes historical tokens into content-aware groups based on their representation similarity in the attention space, enabling more precise memory organization and retrieval. In addition, we introduce a query-level retrieval mechanism that allows each query-head pair to independently access relevant historical groups, providing broader access to historical information under a fixed retrieval budget.</p>
+          <p>Together, these designs align memory retrieval with the model’s learned patterns of attention across shots, improving long-range consistency, particularly in revisitation scenarios. To facilitate evaluation, we further introduce a suite of task-specific, VLM-assisted metrics for faithful inter-shot consistency assessment, jointly evaluating transition execution and semantic preservation. Extensive experiments demonstrate the effectiveness of our framework.</p>
+        </div>
+        <aside class="panel contrast">
+          <h3>Why Attention-Aligned Memory Matters</h3>
+          <h4>Conventional Frame-Shared Retrieval</h4>
+          <ul><li>Fixed temporal grouping</li><li>Shared across all queries</li><li>Redundant background tokens</li><li>Blind spots on distant revisit</li></ul>
+          <h4>CineMem (Ours)</h4>
+          <ul><li>Cross-frame semantic KV clusters</li><li>Independent per-query &amp; per-head routing</li><li>Collective coverage ~100%</li><li>Plug-in &amp; fine-tuned gains</li></ul>
+        </aside>
       </div>
-      <div id="results-grid" class="results-grid"></div>
-    </div>
-  </section>
-
-  <section class="section method-panel" id="method">
-    <div class="container is-fluid">
-      <div class="method-layout">
-        <div>
-          <p class="eyebrow">Fine-Grained Memory</p>
-          <h2 class="title is-3">CineMem</h2>
-          <p class="method-copy">Autoregressive video generation depends on memory retrieval to model long-range dependencies. CineMem addresses the heterogeneous information needs of query tokens with online memory organization and query-adaptive retrieval, enabling more precise and less redundant access to historical context under a fixed retrieval budget.</p>
-          <div class="method-points">
-            <div class="method-point"><span>1</span><div><strong>Online-clustered KV cache</strong><br>Organize all historical tokens into fine-grained memory groups for more precise retrieval.</div></div>
-            <div class="method-point"><span>2</span><div><strong>Query-adaptive retrieval</strong><br>Give each query token broader access to historical information within a fixed retrieval budget.</div></div>
-            <div class="method-point"><span>3</span><div><strong>Inter-shot consistency</strong><br>Preserve long-range semantic continuity, especially when the generation revisits earlier content.</div></div>
+    </section>
+    <section id="memory-lab" class="wrap chapter">
+      <div class="heading"><p class="eyebrow">Interactive simulator</p><h2>Explore <em>Attention-Aligned</em> Memory Retrieval</h2>
+        <p>Follow A → B → C → A′. Select a region in the returning shot to see what each strategy retrieves at the same per-query token budget.</p>
+      </div>
+      <div class="panel" id="console">
+        <div class="toolbar">
+          <div id="strategies" class="choices" role="group" aria-label="Retrieval strategy"></div>
+          <button class="btn" id="tour" aria-pressed="false"><svg viewBox="0 0 24 24"><use href="#play"/></svg>Auto-Tour</button>
+        </div>
+        <div id="heads" class="choices" role="group" aria-label="Attention head"></div>
+        <div class="lab-grid">
+          <div class="history">
+            <p class="eyebrow">Historical memory · 72 tokens</p>
+            <div id="grids"></div>
+            <div id="legend"></div>
+            <div id="selection"></div>
           </div>
+          <div class="current">
+            <p class="eyebrow">Shot 4 · Revisit Subject A′</p>
+            <div id="queries" role="group" aria-label="Query region"></div>
+          </div>
+          <svg id="routes" aria-hidden="true"></svg>
         </div>
-        <div>
-          <div class="method-figure"><img src="./static/teaser/Main.png" alt="Method overview placeholder" onerror="this.style.display='none';"></div>
-          <p class="figure-note">CineMem overview: online memory organization and query-adaptive retrieval</p>
+        <div class="telemetry" aria-live="polite">
+          <div>Per-Query Token Budget<b>Fixed · 33% / 28 clusters</b></div>
+          <div>Signal-to-Noise Precision<b id="precision"></b><div class="meter"><i></i></div></div>
+          <div>Collective Receptive Field Coverage<b id="coverage"></b><div class="meter"><i></i></div></div>
         </div>
+        <p class="fine">Illustrative simulation · Each query-head pair selects 24 of 72 tokens here. Six colors stand in for semantic groups. CineMem retrieves 28 clusters in the full model. Compare the union with the paper’s 12/12 vs. 2/3 example and Fig. 2b.</p>
+      </div>
+    </section>
+    <section id="method" class="wrap chapter">
+      <div class="heading"><p class="eyebrow">Architecture &amp; attention patterns</p><h2>Inside <em>CineMem</em></h2></div>
+      <div class="trio pipeline">
+        <article><span>01</span><h3>Long-Horizon Autoregressive Adaptation</h3><p>Wan2.1-T2V-1.3B generates one chunk at a time, following prompts at shot transitions. <strong>Resampled Context Training</strong> simulates inference history to curb error accumulation.</p><div class="equation">ℒ<sub>AR-resample</sub> &nbsp; low-level noise <i>s</i> = 0.6 + 1-step rollout</div></article>
+        <article><span>02</span><h3>Online-Clustered KV Cache</h3><p>The first (sink) and latest chunks stay in memory. Each head groups expired tokens by key cosine similarity. Clusters above 1,200 tokens split and small clusters merge toward a target of 1,024.</p><div class="equation"><i>z</i><sub>i</sub> = argmax<sub>c</sub> ( k̂<sub>i</sub><sup>T</sup> μ<sub>c</sub> − λ φ(n<sub>c</sub>) + η · 𝕀[c = z<sub>i</sub><sup>old</sup>] )</div></article>
+        <article><span>03</span><h3>Query- &amp; Head-Wise Retrieval</h3><p>Each query-head pair <code>(q, h)</code> selects its own top <i>K</i> = 28 cluster centroids. <code>flash_attn_varlen_func</code> computes attention over the retrieved tokens and anchors.</p><div class="equation">M<sub>q,h</sub> = M<sub>first</sub> ∪ { (k<sub>i</sub>, v<sub>i</sub>) | z<sub>i</sub> ∈ Retrieve(q<sub>h</sub>, C<sub>h</sub>) } ∪ M<sub>latest</sub></div></article>
+      </div>
+      <div class="tabs" id="fig-tabs" aria-label="Paper figures"></div>
+      <div id="figure"></div>
+    </section>
+    <section id="gallery" class="wrap chapter">
+      <div class="heading"><p class="eyebrow">24 curated videos</p><h2>Multi-Shot <em>Screening Room</em></h2>
+        <p>Choose a shot on the timeline to jump to a cut. Open Theater to step through the filtered selection.</p></div>
+      <div class="tools">
+        <div class="choices" id="categories" role="group" aria-label="Categories"></div>
+        <label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="Search titles &amp; prompts" aria-label="Search titles and prompts"></label>
+      </div>
+      <div id="films"></div>
+      <p id="empty" role="status" hidden>No videos match. Try another category or search term.</p>
+    </section>
+    <section id="comparison" class="wrap chapter">
+      <div class="heading"><p class="eyebrow">Eight methods · Four cases</p><h2>Comparison <em>Studio</em></h2></div>
+      <div id="case-tabs" class="tabs" aria-label="Comparison cases"></div>
+      <div id="studio">
+        <div class="tools">
+          <h3 id="case-name"></h3>
+          <div id="modes" class="choices" role="group" aria-label="View mode"></div>
+        </div>
+        <p id="case-prompt"></p>
+        <div class="choices" id="baselines" role="group" aria-label="Baseline"></div>
+        <div id="matrix"></div>
+        <div class="transport panel">
+          <button class="btn primary" id="sync-play">Play All</button>
+          <button class="btn" id="sync-reset"><svg viewBox="0 0 24 24"><use href="#restart"/></svg>Sync Restart <span>(00:00)</span></button>
+          <input type="range" aria-label="Comparison playback position" min="0" max="15" step="0.01" value="0" id="scrubber">
+          <output for="scrubber" id="clock">00:00.0 / 00:15.0</output>
+          <select aria-label="Comparison playback speed" id="speed"><option value=".5">0.5×</option><option value="1" selected>1.0×</option><option value="1.5">1.5×</option></select>
+        </div>
+        <p class="fine">The master timeline follows CineMem. Shorter clips hold their final frame until the sequence restarts.</p>
+      </div>
+    </section>
+    <section id="benchmarks" class="wrap chapter">
+      <div class="heading"><p class="eyebrow">Evaluation</p><h2>Quantitative <em>Benchmarks</em></h2></div>
+      <div id="bench-tabs" class="tabs" aria-label="Benchmark tables"></div>
+      <div class="panel" id="dashboard"></div>
+      <article class="panel metric">
+        <div><h3>PTCS</h3><p>Prompt-conditioned Transition-Consistency Score</p><div class="equation">PTCS<sub>b</sub> = √( PCP<sub>b</sub> · PTA<sub>b</sub> )</div></div>
+        <div><h4>PCP · Prompt-conditioned Continuity Preservation</h4><p>Do identity, scene and style elements that should stay the same survive the cut?</p>
+          <h4>PTA · Prompt-conditioned Transition Alignment</h4><p>Does the requested change happen without unrequested drift? This check keeps static videos from scoring well on similarity alone.</p></div>
+      </article>
+    </section>
+    <section id="bibtex" class="wrap chapter">
+      <div class="heading"><p class="eyebrow">Citation</p><h2>BibTeX</h2></div>
+      <div class="panel terminal">
+        <div class="toolbar"><code>bibtex · citation</code><button class="btn" data-copy><svg viewBox="0 0 24 24"><use href="#copy"/></svg>Copy BibTeX</button></div>
+        <pre tabindex="0"><code id="citation"></code></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>CineMem · Attention-Aligned Fine-grained Memory Retrieval for Multi-Shot Long Video Generation</span><a href="#hero">Back to top ↑</a></footer>
+  <dialog id="theater" aria-labelledby="film-title">
+    <div class="dialog-inner">
+      <div class="toolbar">
+        <h3 id="film-title"></h3>
+        <button class="round" data-close aria-label="Close theater" autofocus><svg viewBox="0 0 24 24"><use href="#close"/></svg></button>
+      </div>
+      <video controls playsinline muted loop></video>
+      <div class="tools">
+        <div id="jumps" class="choices" role="group" aria-label="Jump to shot"></div>
+        <div id="rates" class="choices" role="group" aria-label="Playback speed"></div>
+      </div>
+      <p id="prompt"></p>
+      <div class="toolbar">
+        <button class="btn" data-dir="-1"><svg viewBox="0 0 24 24"><use href="#prev"/></svg>Prev</button>
+        <span id="film-number"></span>
+        <button class="btn" data-dir="1">Next<svg viewBox="0 0 24 24"><use href="#next"/></svg></button>
       </div>
     </div>
-  </section>
-
-  <section class="section comparison-panel" id="comparison">
-    <div class="container is-fluid">
-      <div class="section-heading has-text-centered">
-        <p class="eyebrow">Baselines and Analysis</p>
-        <h2 class="title is-3">Comparison</h2>
-        <p>Each case contains eight videos generated from the same prompt. The case prompt and shot count are shown above its comparison grid.</p>
+  </dialog>
+  <dialog id="lightbox" aria-labelledby="image-title">
+    <div class="dialog-inner">
+      <div class="toolbar">
+        <h3 id="image-title"></h3>
+        <button class="btn" id="zoom">Actual size</button>
+        <button class="round" data-close aria-label="Close figure" autofocus><svg viewBox="0 0 24 24"><use href="#close"/></svg></button>
       </div>
-      <div id="comparison-cases" class="comparison-cases"></div>
-    </div>
-  </section>
-
-<section class="section" id="BibTeX">
-    <div class="container is-max-desktop content">
-      <h2 class="title">BibTeX</h2>
-      <pre><code>@misc{wu2026cinememattentionalignedfinegrainedmemory,
-      title={CineMem: Attention-Aligned Fine-grained Memory Retrieval for Multi-Shot Long Video Generation}, 
-      author={Xiaoxue Wu and Xinyu Gao and Fang Yu and Yu Qiao and Xinyuan Chen},
-      year={2026},
-      eprint={2610.17926},
-      archivePrefix={arXiv},
-      primaryClass={cs.CV},
-      url={https://arxiv.org/abs/2610.17926}, 
-  }</code></pre>
-    </div>
-  </section>
-
-  <footer class="showcase-footer">CineMem · Fine-grained memory retrieval for autoregressive multi-shot video generation</footer>
-</div>
-
-<script>
-  // These videos are bundled with the project page so the page remains portable.
-  const videoBase = "./static/video/";
-  const resultVideos = [
-    ["cafe_compressed_.mp4", "Cafe Table Conversation", "A man in a vest and a woman in a blue blouse talk across a small table in a warmly lit cafe.", [5.8125, 7.5, 9, 9], true],
-    ["Quiet_Room_Observation_compressed_.mp4", "Quiet Room Observation", "An older man sits alone in a quiet sitting room and looks toward a table by the window; the sequence moves from his face to the table and a vintage radio, then returns to his calm expression.", [4.3125, 3, 3.75, 4.5], true],
-    ["candle_compressed_.mp4", "Candlelit Table Conversation", "A young woman and a boy in a suit talk across a candlelit table with a slice of cake.", [4.3125, 11.25, 5.25, 5.25, 5.25], true],
-    ["room_compressed_.mp4", "Living Room Observation", "A young man sits in a quiet living room as the sequence moves between his expression, the furnishings, and a wallet and keys on the coffee table.", [11, 7, 3, 7, 7, 7]],
-    ["Porch_Evening_Conversation_compressed_.mp4", "Farmhouse Evening Conversation", "A woman and a man converse on a farmhouse at golden hour through two-shots and closer reactions.", [4, 5, 3, 4, 5]],
-    ["lake_compressed_.mp4", "Mountain Lake Study", "A tranquil mountain lake is observed through wide views of forested slopes, reflections, and lakeside houses.", [5.8125, 4.5, 5.25, 5.25, 5.25, 5.25], true],    
-    ["athlete_compressed_.mp4", "Kitchen Counter Conversation", "A man in a red cap and a woman in a red blazer talk across a kitchen island through two-shots and closer reactions.", [5.0625, 7.5, 9, 9.75], true],
-    ["Eternal_Code_compressed_.mp4", "A Phone Call", "A man checks a phone in an industrial space while another man appears on a phone in an office.", [7, 4, 10]],
-    ["Riverside_compressed_.mp4", "Riverside Conversation", "Two women converse beside a river in bright daylight through two-shots and reverse angles.", [4.3125, 6, 6.75, 6.75, 7.5], true],    
-    ["Harbor_Map_Discussion_compressed_.mp4", "Harbor Discussion", "Two people discuss a harbor overlook, covered from wide and reverse angles.", [6, 7, 8]],
-    ["Mechanical_Clock_Study_compressed_.mp4", "Mechanical Clock Study", "An opened brass mechanical clock rests on a dark workbench, observed through wide and detailed views.", [7, 7, 7]],
-    ["Big_Eden_compressed_.mp4", "Hospital Room Conversation", "A worried visitor talks with a fragile patient in a quiet hospital room, alternating between bedside close-ups.", [6, 9, 3, 3]],
-    ["Photographer_Loading_Camera_compressed_.mp4", "Photographer Loading Camera", "A photographer loads film into a vintage camera beside a tripod at a rocky coastal overlook.", [6, 4, 5, 6]],
-    ["Snowy_Cabin_Exterior_compressed_.mp4", "Snowy Cabin Exterior", "A snowy cabin is shown before cutting to a distant volcano, returning to the same cabin from the same viewpoint, and finally shifting to a nearby stream.", [5, 6, 4, 6]],
-    ["Hotel_Lobby_Interview_compressed_.mp4", "Hotel Lobby Interview", "A woman and a man converse in a warmly lit hotel lobby through two-shots, reactions, and reverse angles.", [5, 4, 4, 4, 4]],
-    ["Horse_In_Stable_compressed_.mp4", "Horse In Stable", "A chestnut horse stands near a stable opening.", [4, 5, 3, 4, 5]],
-    ["Sculptor_Refining_Bust_compressed_.mp4", "Sculptor Refining Bust", "A sculptor refines the face of a clay bust with a small tool in a studio filled with plaster casts.", [6, 5, 5, 5]],
-    ["Countryside_Fence_Talk_compressed_.mp4", "Countryside Fence Talk", "A woman and a man converse beside a wooden fence and grassy field through two-shots, reactions, and reverses.", [7, 6, 8]],
-    ["Vintage_Camera_Table_Study_compressed_.mp4", "Vintage Camera Table Study", "A vintage camera, leather strap, and brass key are arranged on a wooden table for a quiet object study.", [5, 5, 5, 6]],
-    ["Garden_Gate_Conversation_compressed_.mp4", "Garden Gate Conversation", "A woman and a man converse beside a flower-filled cottage garden gate through two-shots and reverse angles.", [6, 4, 5, 6]],
-    ["Carpenter_Measuring_Board_compressed_.mp4", "Carpenter Measuring Board", "A carpenter measures and marks a pale wooden board in a woodworking garage from several angles.", [8, 6, 7]],
-    // ["Beckman_compressed_.mp4", "Dining-Table Exchange", "The three people at the table were having a conversation. One of them held up a pendant, while another man shrugged his shoulders. The atmosphere was tense.", [3, 2, 2, 5, 9]],
-    ["Night_Night_compressed_.mp4", "Staircase Exchange", "A man in a blue jacket and a woman with long curly hair are talking beside a staircase.", [1, 11, 9]],
-    ["Lantern_Camping_Table_compressed_.mp4", "Lantern Camping Table", "A glowing camping lantern shares a wooden table with a folded map and enamel mug in an object-focused sequence.", [6, 4, 5, 6]],
-    ["Clarinet_Rehearsal_compressed_.mp4", "Instrument Rehearsal", "A musician practices instrument beside a music stand in a small rehearsal studio, shown from various distances.", [7, 7, 7]]
-  ];
-  const resultsGrid = document.getElementById("results-grid");
-  const chunkSeconds = 0.75;
-  const formatSeconds = seconds => Number.isInteger(seconds) ? `${seconds}s` : `${seconds.toFixed(2).replace(/0$/, "")}s`;
-  const startVideoAtRandomPosition = video => {
-    video.autoplay = true;
-    video.addEventListener("loadedmetadata", () => {
-      if (Number.isFinite(video.duration) && video.duration > 0) {
-        video.currentTime = Math.random() * Math.max(0, video.duration - 0.2);
-      }
-      video.play().catch(() => {});
-    }, { once: true });
-  };
-  resultVideos.forEach(([file, title, prompt, shotSeg, usesSeconds = false], index) => {
-    const card = document.createElement("article");
-    card.className = "result-card";
-    card.style.setProperty("--card-index", index);
-    const shotSeconds = usesSeconds ? shotSeg : shotSeg.map(chunks => chunks * chunkSeconds);
-    const shotSummary = `${shotSeconds.length} Shot: [${shotSeconds.map(formatSeconds).join(", ")}]`;
-    const promptId = `result-prompt-${index + 1}`;
-    card.innerHTML = `
-      <div class="result-media"><video controls autoplay muted loop playsinline preload="metadata" src="${videoBase + encodeURIComponent(file)}"></video></div>
-      <div class="result-meta">
-        <h3>${String(index + 1).padStart(2, "0")} · ${title}</h3>
-        <p>Multi-shot generated sequence · ${shotSummary}</p>
-        <button class="prompt-toggle" type="button" aria-expanded="false" aria-controls="${promptId}">
-          <span>Prompt</span><span class="prompt-toggle-icon" aria-hidden="true"></span>
-        </button>
+      <div class="plate" id="optical" tabindex="0"><img alt=""></div>
+      <div class="toolbar">
+        <button class="btn" data-dir="-1">← Prev</button>
+        <span id="image-number"></span>
+        <button class="btn" data-dir="1">Next →</button>
       </div>
-      <div class="prompt-panel" id="${promptId}" aria-hidden="true">
-        <div class="prompt-panel-inner"><p>${prompt} Establish a coherent scene, preserve subject identity, and realize an intentional shot-to-shot transition.</p></div>
-      </div>`;
-    startVideoAtRandomPosition(card.querySelector("video"));
-    const promptToggle = card.querySelector(".prompt-toggle");
-    const promptPanel = card.querySelector(".prompt-panel");
-    promptToggle.addEventListener("click", () => {
-      const isOpen = card.classList.toggle("prompt-open");
-      promptToggle.setAttribute("aria-expanded", String(isOpen));
-      promptPanel.setAttribute("aria-hidden", String(!isOpen));
-    });
-    resultsGrid.appendChild(card);
-  });
-
-  // Fixed comparison cases use only files packaged inside this project page.
-  const comparisonCases = [
-    {
-      id: "1",
-      prompt: "A woman in a black leather jacket with curly hair and a man wearing a pullover and glasses are having a conversation in a vinyl record store. The store is filled with album boxes.",
-      shots: "Shots: 5",
-      videos: [
-        {label: "Ours", file: "Ours_compressed_.mp4"},
-        {label: "Infinity-RoPE", file: "Infinity-RoPE_compressed_.mp4"},
-        {label: "LongLive2", file: "LongLive2_compressed_.mp4"},
-        {label: "MemFlow", file: "MemFlow_compressed_.mp4"},
-        {label: "MultiShotMaster", file: "MultiShotMaster_compressed_.mp4", bidirectional: true},
-        {label: "Self-Forcing", file: "Self-Forcing_compressed_.mp4"},
-        {label: "ShotStream", file: "ShotStream_compressed_.mp4"},
-        {label: "HoloCine", file: "HoloCine_compressed_.mp4", bidirectional: true}
-      ]
-    },
-    {
-      id: "2",
-      prompt: "A woman in a green jacket, a man in a grey vest with a hat, and a woman with short blonde hair wearing a blue raincoat are having a small-scale interaction in the community garden.",
-      shots: "Shots: 5",
-      videos: [
-      {label: "Ours", file: "Ours_compressed_.mp4"},
-        {label: "Infinity-RoPE", file: "Infinity-RoPE_compressed_.mp4"},
-        {label: "LongLive2", file: "LongLive2_compressed_.mp4"},
-        {label: "MemFlow", file: "MemFlow_compressed_.mp4"},
-        {label: "MultiShotMaster", file: "MultiShotMaster_compressed_.mp4", bidirectional: true},
-        {label: "Self-Forcing", file: "Self-Forcing_compressed_.mp4"},
-        {label: "ShotStream", file: "ShotStream_compressed_.mp4"},
-        {label: "HoloCine", file: "HoloCine_compressed_.mp4", bidirectional: true}
-      ]
-    },
-    {
-      id: "3",
-      prompt: "A brunette woman with dark blue windbreaker and a white scarf, and a man with short blond hair, are chatting beside the wooden dock on the coast under the overcast sky.",
-      shots: "Shots: 5",
-      videos: [
-      {label: "Ours", file: "Ours_compressed_.mp4"},
-        {label: "Infinity-RoPE", file: "Infinity-RoPE_compressed_.mp4"},
-        {label: "LongLive2", file: "LongLive2_compressed_.mp4"},
-        {label: "MemFlow", file: "MemFlow_compressed_.mp4"},
-        {label: "MultiShotMaster", file: "MultiShotMaster_compressed_.mp4", bidirectional: true},
-        {label: "Self-Forcing", file: "Self-Forcing_compressed_.mp4"},
-        {label: "ShotStream", file: "ShotStream_compressed_.mp4"},
-        {label: "HoloCine", file: "HoloCine_compressed_.mp4", bidirectional: true}
-      ]
-    },
-    {
-      id: "4",
-      prompt: "The video observes a small tabletop railway with a red locomotive beside a miniature station through wide views, closer details, and alternate camera angles.",
-      shots: "Shots: 5",
-      videos: [
-        {label: "Ours", file: "Ours_compressed_.mp4"},
-        {label: "Infinity-RoPE", file: "Infinity-RoPE_compressed_.mp4"},
-        {label: "LongLive2", file: "LongLive2_compressed_.mp4"},
-        {label: "MemFlow", file: "MemFlow_compressed_.mp4"},
-        {label: "MultiShotMaster", file: "MultiShotMaster_compressed_.mp4", bidirectional: true},
-        {label: "Self-Forcing", file: "Self-Forcing_compressed_.mp4"},
-        {label: "ShotStream", file: "ShotStream_compressed_.mp4"},
-        {label: "HoloCine", file: "HoloCine_compressed_.mp4", bidirectional: true}
-      ]
-    }
-  ];
-
-  function renderFixedComparisonCases() {
-    const container = document.getElementById("comparison-cases");
-    comparisonCases.forEach(comparisonCase => {
-      const casePanel = document.createElement("article");
-      casePanel.className = "comparison-case";
-
-      const header = document.createElement("div");
-      header.className = "comparison-case-header";
-      header.innerHTML = `
-        <div>
-          <h3 class="comparison-case-title">Case ${comparisonCase.id}</h3>
-          <p class="comparison-case-prompt">${comparisonCase.prompt}</p>
-        </div>
-        <div class="comparison-case-shots">${comparisonCase.shots}</div>`;
-      casePanel.appendChild(header);
-
-      const grid = document.createElement("div");
-      grid.className = "comparison-case-grid";
-      const videosByLabel = Object.fromEntries(comparisonCase.videos.map(video => [video.label, video]));
-      const methodOrder = [
-        {label: "Ours"},
-        {label: "Infinity-RoPE"},
-        {label: "LongLive2"},
-        {label: "MemFlow"},
-        {label: "MultiShotMaster", bidirectional: true},
-        {label: "Self-Forcing"},
-        {label: "ShotStream"},
-        {label: "HoloCine", bidirectional: true}
-      ];
-      methodOrder.forEach(method => {
-        const item = document.createElement("div");
-        // item.className = method.bidirectional ? "comparison-case-item bidirectional" : "comparison-case-item";
-        item.className = method.bidirectional ? "comparison-case-item bidirectional" : (method.label === "Ours" ? "comparison-case-item ours" : "comparison-case-item");
-        const label = document.createElement("div");
-        label.className = "comparison-case-label";
-        label.textContent = method.label;
-        // if (method.bidirectional) {
-        //   const badge = document.createElement("span");
-        //   badge.className = "comparison-case-badge";
-        //   badge.textContent = "Bidirectional";
-        //   label.appendChild(badge);
-        // }
-        if (method.bidirectional || method.label === "Ours") {
-          const badge = document.createElement("span");
-          badge.className = method.label === "Ours" 
-            ? "comparison-case-badge ours-badge" 
-            : "comparison-case-badge";
-          badge.textContent = method.label === "Ours" ? "CineMem" : "Bidirectional";
-          label.appendChild(badge);
-        }
-        item.appendChild(label);
-
-        const videoInfo = videosByLabel[method.label];
-        if (videoInfo) {
-          const video = document.createElement("video");
-          video.controls = true;
-          video.autoplay = true;
-          video.muted = true;
-          video.loop = true;
-          video.playsInline = true;
-          video.preload = "metadata";
-          startVideoAtRandomPosition(video);
-          video.src = `./static/comparison/${comparisonCase.id}/${encodeURIComponent(videoInfo.file)}`;
-          video.title = `${method.label} · Case ${comparisonCase.id}`;
-          item.appendChild(video);
-        } else {
-          const placeholder = document.createElement("div");
-          placeholder.className = "comparison-case-placeholder";
-          placeholder.textContent = "Video will be added here";
-          item.appendChild(placeholder);
-        }
-        grid.appendChild(item);
-      });
-      casePanel.appendChild(grid);
-      container.appendChild(casePanel);
-    });
-  }
-
-  renderFixedComparisonCases();
-
-</script>
-</body></html>
+    </div>
+  </dialog>
+  <div role="status" id="toast"></div>
+</body>
+</html>
