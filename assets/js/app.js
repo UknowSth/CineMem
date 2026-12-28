@@ -179,7 +179,6 @@
     function frame() {
       const shot = activeShot(film, video);
       buttons.forEach((button, i) => button.setAttribute('aria-pressed', i === shot));
-      video.classList.toggle('reverse', shot % 2 === 1);
       $('#shot-label').textContent = `SHOT ${pad(shot + 1)} / 05`;
       const t = video.currentTime;
       $('#timecode').textContent = `00:${pad(Math.floor(t))}:${pad(Math.floor((t % 1) * 16))}`;
@@ -326,12 +325,20 @@
     render();
   }
 
+  const figureSizes = {
+    'Main.png': [2241, 925],
+    'method.png': [2177, 634],
+    'case_study.jpg': [1688, 979],
+    'tradeoff.png': [3799, 1209]
+  };
   const allImages = figures.flatMap(f => f.images);
   function plate(figure, root) {
     root.innerHTML = `<figure>
       <div class="toolbar"><h3>${figure.title}</h3><button class="btn">${icon('expand')}Zoom Fullscreen</button></div>
-      <div class="plate">${figure.images.map(([src, alt]) =>
-        `<button aria-label="Zoom ${alt}"><img src="${src}" loading="lazy" alt="${alt}"></button>`).join('')}</div>
+      <div class="plate">${figure.images.map(([src, alt]) => {
+        const [width, height] = figureSizes[src.split('/').pop()];
+        return `<button type="button" aria-label="Zoom ${alt}"><img src="${src}" width="${width}" height="${height}" loading="eager" alt="${alt}"></button>`;
+      }).join('')}</div>
       <figcaption>${figure.caption}</figcaption>
     </figure>`;
     $$('button', root).forEach((button, i) => {
@@ -362,19 +369,22 @@
   }
 
   function paperFigures() {
-    const display = index => plate(figures[index], $('#figure'));
-    choices($('#fig-tabs'), figures.slice(0, 4).map(f => f.title), display, 0, $('#figure'));
+    const root = $('#figure');
+    const items = figures.slice(0, -1);
+    const panels = items.map((figure, i) => {
+      const panel = document.createElement('div');
+      panel.hidden = i !== 0;
+      plate(figure, panel);
+      root.append(panel);
+      return panel;
+    });
+    const display = index => panels.forEach((panel, i) => { panel.hidden = index !== i; });
+    choices($('#fig-tabs'), items.map(f => f.title), display, 0, root);
     display(0);
   }
 
   function screeningRoom() {
     const grid = $('#films');
-    const dialog = $('#theater');
-    const player = $('video', dialog);
-    const search = $('#search');
-    const categories = ['all','dialogue','portrait','scene','extended'];
-    const labels = ['All','Dialogues & Revisit','Portraits & Craft','Scenes & Objects','Extended 30s+'];
-    let selected = 0, results, current, rate = 1;
     const preload = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
@@ -382,14 +392,14 @@
         preload.unobserve(entry.target);
       }
     }, {rootMargin: '380px'});
-    const cards = films.map((film, i) => {
+    films.forEach((film, i) => {
       const card = document.createElement('article');
       card.className = 'panel film';
       card.innerHTML = `
         <div class="screen">
           <video muted playsinline loop preload="none" aria-label="${film.title}"></video>
           <span class="badge"></span>
-          <button class="round enlarge" aria-label="Expand Theater · ${film.title}">${icon('expand')}</button>
+          <button class="round rate" aria-pressed="false" aria-label="1.5× playback for ${film.title}">1.5×</button>
           <button class="round toggle" aria-label="Play ${film.title}">${icon('play')}</button>
         </div>
         <div class="timeline">${film.shots.map(({start, seconds}, j) =>
@@ -399,7 +409,6 @@
         </div>
         <div class="film-actions">
           <button aria-expanded="false" aria-controls="prompt-${i}">${icon('plus')}Prompt</button>
-          <button class="open">${icon('film')}Theater</button>
         </div>
         <p hidden id="prompt-${i}">${film.prompt}</p>`;
       grid.append(card);
@@ -444,68 +453,24 @@
         text.hidden = !text.hidden;
         prompt.setAttribute('aria-expanded', !text.hidden);
       };
-      $('.enlarge', card).onclick = $('.open', card).onclick = () => show(i, video.currentTime);
+      const rate = $('.rate', card);
+      rate.onclick = () => {
+        const fast = video.playbackRate !== 1.5;
+        video.defaultPlaybackRate = video.playbackRate = fast ? 1.5 : 1;
+        rate.setAttribute('aria-pressed', String(fast));
+      };
       preload.observe(video);
       observePlayback(video, true, .25, true);
-      return card;
     });
-
-    const categoryButtons = $('#categories');
-    choices(categoryButtons, labels, index => { selected = index; filter(); });
-    function filter() {
-      const term = search.value.toLowerCase().trim();
-      const counts = categories.map(() => 0);
-      results = [];
-      films.forEach((film, index) => {
-        const matches = (film.title + ' ' + film.prompt).toLowerCase().includes(term);
-        const includes = id => matches && (!id || film.categories.includes(categories[id]));
-        categories.forEach((_, id) => { if (includes(id)) counts[id]++; });
-        cards[index].hidden = !includes(selected);
-        if (!cards[index].hidden) results.push(index);
-      });
-      $$('#categories button').forEach((button, i) => { button.textContent = `${labels[i]} (${counts[i]})`; });
-      $('#empty').hidden = !!results.length;
-    }
-    search.oninput = filter;
-    filter();
-
-    const rates = [.5, 1, 1.5];
-    choices($('#rates'), rates.map(r => r + '×'), i => { rate = player.playbackRate = rates[i]; }, 1);
-    function show(index, start = 0) {
-      current = results.indexOf(index);
-      const film = films[index];
-      $('#film-title').textContent = film.title;
-      $('#film-number').textContent = `${pad(current+1)} / ${pad(results.length)}`;
-      $('#prompt').textContent = film.prompt;
-      player.src = film.src;
-      player.defaultPlaybackRate = player.playbackRate = rate;
-      player.currentTime = start;
-      const mark = choices($('#jumps'), film.shots.map((shot, j) => `Shot ${j+1} · ${shot.start.toFixed(1)}s`), j => {
-        player.currentTime = film.shots[j].start;
-        play(player);
-      });
-      player.ontimeupdate = () => mark(activeShot(film, player));
-      if (!dialog.open) { dialog.showModal(); updateMedia(); }
-      play(player);
-    }
-    $$('[data-dir]', dialog).forEach(b => {
-      b.onclick = () => show(results[wrap(current + Number(b.dataset.dir), results.length)]);
-    });
-    dialog.onclose = () => {
-      player.pause();
-      player.removeAttribute('src');
-      player.load();
-    };
   }
 
   function studio() {
     const matrix = $('#matrix');
     const slider = $('#scrubber');
     const toggle = $('#sync-play');
-    const baseline = $('#baselines');
     const speed = $('#speed');
     const clock = $('#clock');
-    let videos = [], caseIndex = 0, spotlight = false, opponent = 1;
+    let videos = [], caseIndex = 0;
     let visible = false, wanted = !reduced.matches, ready = false, frame, time = 0;
     function code(t) {
       return `${pad(Math.floor(t / 60))}:${(t % 60).toFixed(1).padStart(4, '0')}`;
@@ -547,13 +512,10 @@
       const item = cases[caseIndex];
       $('#case-name').textContent = item.title + ' · ' + item.shots + ' Shots';
       $('#case-prompt').textContent = item.prompt;
-      baseline.hidden = !spotlight;
-      matrix.classList.toggle('spotlight', spotlight);
       ready = false;
       update();
       matrix.replaceChildren();
-      const shown = spotlight ? [methods[0], methods[opponent]] : methods;
-      videos = shown.map(method => {
+      videos = methods.map(method => {
         const card = document.createElement('article');
         card.className = 'panel ' + method.type;
         card.innerHTML = `<h4>${method.type === 'ours' ? icon('crown') + 'CineMem (Ours)' : method.name}</h4>
@@ -590,8 +552,6 @@
       display(0);
       build();
     }, 0, $('#studio'));
-    choices($('#modes'), ['8-Way Sync Matrix', 'Head-to-Head Spotlight'], i => { spotlight = !!i; build(); });
-    choices(baseline, methods.slice(1).map(m => m.name), i => { opponent = i + 1; build(); });
     toggle.onclick = () => { wanted = !running(); update(); };
     $('#sync-reset').onclick = () => { seek(0); update(); };
     slider.oninput = () => { seek(+slider.value); update(); };
@@ -649,7 +609,7 @@
           <ul><li>CineMem uses <strong>31.5% fewer TFLOPs</strong> than full history and scales to 60 chunks (~45s).</li>
           <li>At <strong>97.0%</strong> of CausalCine’s throughput, PTCS improves by <strong>+10.0%</strong>, Revisit-Pair by <strong>+4.2%</strong> and All-Pair by <strong>+4.0%</strong>.</li></ul>
           <div id="tradeoff"></div>`;
-        plate(figures[4], $('#tradeoff'));
+        plate(figures.at(-1), $('#tradeoff'));
       }
     }
     choices($('#bench-tabs'), tables.map(t => t.title), render, 0, panel);

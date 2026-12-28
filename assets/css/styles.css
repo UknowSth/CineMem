@@ -113,12 +113,7 @@ nav a[aria-current] { color:var(--gold) }
   background:linear-gradient(0deg,var(--bg-obsidian) 0%,#07080bb3 14%,transparent 48%,#07080b1f 87%,#07080b75),
     linear-gradient(90deg,#07080bd6 4%,#07080b57 36%,transparent 66%);
 }
-#feature { object-fit:cover; height:100%; object-position:66% center }
-#feature.reverse {
-  object-position:left center;
-  transform:translateX(clamp(0px,30vw - 254px,260px));
-  mask-image:linear-gradient(90deg,transparent,#000 27%);
-}
+#feature { object-fit:cover; height:100%; object-position:32% center }
 .hero-layout { display:grid; grid-template-columns:minmax(0,1fr) 34%; align-items:end; row-gap:32px; padding-block:clamp(58px,5.2vw,92px) 66px }
 .credits { grid-column:1/-1; width:min(63%,785px) }
 .rec { width:fit-content; border:1px solid #f5b74942; padding:6px 12px; border-radius:30px; background:#f5b74909; font-size:11px; letter-spacing:.115em; gap:10px }
@@ -236,16 +231,18 @@ li::marker { color:var(--gold) }
 figure .toolbar { margin-bottom:14px }
 figure .toolbar h3 { font-size:17px }
 .plate { background:var(--paper-plate); border-radius:14px; padding:1.25rem; display:flex; align-items:center; justify-content:center; gap:1rem; box-shadow:0 15px 45px #0003 }
-.plate button { min-width:0; cursor:zoom-in; flex:1 }
-.plate img[src$="/Main.png"] { aspect-ratio:2241/925 }
-.plate img { max-height:78vh; object-fit:contain }
+.plate:not(#optical) { display:block; overflow:hidden; background:white }
+.plate button { display:block; width:100%; min-width:0; cursor:zoom-in }
+.plate img { display:block; width:100%; height:auto; max-width:100%; object-fit:contain }
+#fig-tabs button { min-width:0; white-space:normal; line-height:1.4 }
+@media (max-width:800px) {
+  #method #fig-tabs { display:flex; flex-wrap:wrap; gap:4px }
+  #method #fig-tabs button { flex:1 1 150px }
+  #figure .plate { padding:8px }
+}
 figcaption { max-width:100ch; margin-inline:auto; text-align:center; font-size:14px; color:var(--ink-secondary) }
 
 /* Screening room & nonlinear editing controls */
-.search { display:flex; align-items:center; gap:10px; border:1px solid var(--border-strong); border-radius:9px; padding:10px 14px; color:var(--muted); max-width:100% }
-.search:focus-within { border-color:var(--gold) }
-.search input { font-size:14px; line-height:1.5; color:var(--ink-ivory); outline:none; border:none; background:none; width:190px; min-width:0 }
-input::placeholder { color:var(--muted) }
 #films { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:26px 18px; margin-top:27px; align-items:start }
 .film { overflow:hidden; transition:border .25s }
 .film:hover { border-color:var(--border-strong) }
@@ -254,6 +251,8 @@ input::placeholder { color:var(--muted) }
 .badge,.screen .round { position:absolute; border:1px solid #ffffff35; background:#060708a8; color:white; backdrop-filter:blur(8px) }
 .badge { left:12px; top:12px; font:500 11px var(--mono); letter-spacing:.06em; border-radius:5px; padding:5px 8px }
 .screen .round { width:34px; height:34px; right:10px; top:10px; transition:opacity .2s }
+.screen .rate { width:56px; height:36px; border-radius:18px; font:600 14px/1 system-ui,sans-serif; font-variant-numeric:tabular-nums }
+.screen .rate[aria-pressed=true],.screen .rate[aria-pressed=true]:hover { background:var(--gold); border-color:var(--gold); color:#15110c }
 .screen .toggle { top:auto; bottom:10px }
 .playing .toggle:not(:focus-visible) { opacity:0 }
 .playing .screen:hover .toggle,.screen .round:hover { opacity:1; color:var(--gold) }
@@ -276,13 +275,10 @@ input::placeholder { color:var(--muted) }
 .film-actions button:hover,.film-actions button[aria-expanded=true] { color:var(--gold) }
 .film-actions [aria-expanded=true] svg { transform:rotate(45deg) }
 .film p { padding:0 18px 18px; font-size:14px }
-#empty { text-align:center; padding:3rem 0 }
 
 /* Sync monitor */
 #case-prompt { margin:16px 0 24px; max-width:95ch }
-#baselines { margin-bottom:16px }
 #matrix { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px }
-#matrix.spotlight { grid-template-columns:repeat(2,minmax(0,1fr)) }
 #matrix article { display:flex; flex-direction:column; overflow:hidden; border-radius:11px }
 #matrix .ours { border-color:var(--gold); box-shadow:0 0 22px #f5b7491a }
 #matrix h4 { padding:14px; display:flex; align-items:center; gap:8px }
@@ -344,9 +340,6 @@ dialog[open] { display:flex }
 .dialog-inner { width:min(94%,1300px); margin:auto; padding:18px 0 }
 .dialog-inner .toolbar { flex-wrap:nowrap; padding:12px 0 }
 .dialog-inner .toolbar:first-child h3 { margin-right:auto }
-#theater video { max-height:60dvh; background:black; aspect-ratio:16/9; object-fit:contain; border:var(--line); border-radius:10px }
-#theater .tools { margin:18px 0 }
-#prompt { max-width:90ch; margin:16px 0; font-size:14px }
 #lightbox .dialog-inner { width:96% }
 #optical { height:calc(100dvh - 176px); overflow:auto; display:grid; padding:1.25rem; grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) }
 #optical img { max-height:none; height:100%; cursor:zoom-in }
@@ -381,7 +374,7 @@ dialog[open] { display:flex }
   .actions { display:grid; grid-template-columns:auto auto; width:fit-content; align-items:stretch }
   .actions .btn { padding-inline:14px }
   .backdrop { left:28% }
-  #feature { object-position:71% center }
+
   .impact article { padding:20px }
   .impact h3 { font-size:14px; gap:6px }
   .impact p { font-size:12px }
@@ -389,8 +382,6 @@ dialog[open] { display:flex }
   .trio h3 { font-size:18px }
   .abstract-layout { gap:24px; grid-template-columns:1.55fr 1fr }
   .paper { font-size:15px }
-  .tools .search { width:100% }
-  .search input { width:100% }
   #films { grid-template-columns:repeat(2,minmax(0,1fr)) }
   .lab-grid { gap:5%; grid-template-columns:minmax(0,1.75fr) minmax(228px,1fr) }
   .memory-shot h4 span { font-size:13px }
@@ -440,8 +431,7 @@ dialog[open] { display:flex }
   .hero-layout { display:flex; flex-direction:column; align-items:stretch; gap:24px; padding-block:clamp(205px,55vw,330px) 32px }
   .backdrop { inset:0 0 auto; height:clamp(288px,76vw,440px); mask-image:linear-gradient(black 53%,transparent 99%) }
   .backdrop::after { background:linear-gradient(0deg,#07080b,transparent 40%),linear-gradient(90deg,#07080b75,transparent 70%) }
-  #feature { object-position:74% center }
-  #feature.reverse { transform:translateX(12%) }
+  #feature { object-position:45% center }
   .credits { width:100% }
   .rec { font-size:clamp(8px,2.4vw,11px); letter-spacing:.07em; gap:7px; padding:6px 9px; background:#100e0bb8 }
   h1 { font-size:clamp(22px,6.05vw,35px); text-wrap:balance }
